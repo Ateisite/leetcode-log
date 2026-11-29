@@ -36,10 +36,30 @@ https://leetcode.cn/problems/convert-bst-to-greater-tree/
   4. 递归里的累加值要用 nonlocal 或列表引用
 
 思路：反中序遍历 + 累加
+
+Idea:
+  反中序（右→根→左）从大到小访问，total 边走边累加，
+  走到每个节点时 total 正好 = 所有 ≥ 它的值之和，直接赋值。
+
+Complexity:
+  Time: O(n)
+  Space: O(h)
+
+Submission Log:
+  2026-11-29: 首次提交，一次 AC（二叉树通关第 36/36 题 🎉）
 """
 
 
 class Solution(object):
     def convertBST(self, root):
-        # 在这里写代码
-        pass
+        total = 0
+        def dfs(node):
+            nonlocal total
+            if not node:
+                return
+            dfs(node.right)
+            total += node.val
+            node.val = total
+            dfs(node.left)
+        dfs(root)
+        return root
