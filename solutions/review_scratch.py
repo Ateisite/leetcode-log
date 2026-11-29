@@ -1428,3 +1428,27 @@ class Solution(object):
     def insertIntoBST(self, root, val):
         # 在这里默写
         pass
+
+# === 第63题：将有序数组转换为二叉搜索树（#108） ===
+# 题目：升序数组转高度平衡的 BST
+# 示例：nums=[-10,-3,0,5,9] → [0,-3,9,-10,null,5]
+# 易错点：
+#   - mid = len(nums) // 2，中间元素当根
+#   - nums[:mid] 给左子树，nums[mid+1:] 给右子树
+#   - 空数组返回 None
+class Solution(object):
+    def sortedArrayToBST(self, nums):
+        # 在这里默写
+        pass
+
+# === 第64题：删除二叉搜索树中的节点（#450） ===
+# 题目：删掉 BST 中值为 key 的节点，返回根节点
+# 示例：root=[5,3,6,2,4,null,7], key=3 → [5,4,6,2,null,null,7]
+# 易错点：
+#   - 5种情况：没找到/叶子/只有右/只有左/两个都有
+#   - 两个都有：右子树最小值（一直往左）覆盖当前值，再递归删它
+#   - 递归结果接回 root.left/right，最后 return root
+class Solution(object):
+    def deleteNode(self, root, key):
+        # 在这里默写
+        pass
