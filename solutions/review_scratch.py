@@ -1452,3 +1452,27 @@ class Solution(object):
     def deleteNode(self, root, key):
         # 在这里默写
         pass
+
+# === 第65题：把二叉搜索树转换为累加树（#538） ===
+# 题目：每个节点变成「原树中所有≥它的值之和」
+# 示例：root=[4,1,6,0,2,5,7] → [30,36,21,...]
+# 易错点：
+#   - 反中序（右→根→左）从大到小访问
+#   - total 边走边累加，走到节点 total 就是答案，直接赋值
+#   - 递归里改外层 total 要 nonlocal
+class Solution(object):
+    def convertBST(self, root):
+        # 在这里默写
+        pass
+
+# === 第66题：二叉树的最近公共祖先（#236） ===
+# 题目：给节点 p、q，找它们的最近公共祖先（LCA）
+# 示例：root=[3,5,1,6,2,0,8,null,null,7,4], p=5, q=1 → 3
+# 易错点：
+#   - 基准：空 或 当前节点是 p/q → 返回当前节点
+#   - 左右都非空 → 当前节点就是 LCA
+#   - 只有一边非空 → 把那一边传上去
+class Solution(object):
+    def lowestCommonAncestor(self, root, p, q):
+        # 在这里默写
+        pass

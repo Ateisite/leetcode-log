@@ -18,10 +18,27 @@ https://leetcode.cn/problems/two-sum/
   4. 先查后存（防止把当前数自己也算进去）
 
 思路：哈希表，一次遍历
+
+Idea:
+  边遍历边建哈希表：查「target - num」在不在表里，在就返回；
+  不在就把自己存进去。先查后存，O(n)。
+
+Complexity:
+  Time: O(n)
+  Space: O(n)
+
+Submission Log:
+  2026-11-30: 首次提交，一次 AC
 """
 
 
 class Solution(object):
     def twoSum(self, nums, target):
-        # 在这里写代码
-        pass
+        seen = {}                        # 值 → 下标
+        for i, num in enumerate(nums):
+            complement = target - num    # 我需要的搭档
+            if complement in seen:       # 搭档之前见过？
+                return [seen[complement], i]   # 找到了！
+            seen[num] = i                # 没见过，把自己记下来
+        return []
+
