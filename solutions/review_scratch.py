@@ -1476,3 +1476,43 @@ class Solution(object):
     def lowestCommonAncestor(self, root, p, q):
         # 在这里默写
         pass
+
+# === 第67题：两数之和（#1） ===
+# 题目：找两个数相加等于 target，返回它们的下标
+# 示例：nums=[2,7,11,15], target=9 → [0,1]
+# 易错点：
+#   - 哈希表存「值→下标」，查 target-num 在不在
+#   - 先查后存（防止自己+自己）
+#   - enumerate 同时拿下标和值
+#   - 最后兜底 return []
+class Solution(object):
+    def twoSum(self, nums, target):
+        seen = {}
+        for i, num in enumerate(nums):
+            complement = target - num
+            if complement in seen:
+                return [seen[complement], i]
+            seen[num] = i
+        return []
+
+# === 第68题：把二叉搜索树转换为累加树（#538） ===
+# 题目：每个节点变成「原树中所有≥它的值之和」
+# 示例：root=[4,1,6,0,2,5,7] → [30,36,21,...]
+# 易错点：
+#   - 反中序（右→根→左）从大到小访问
+#   - total 边走边累加，走到节点 total 就是答案，直接赋值
+#   - 递归里改外层 total 要 nonlocal
+class Solution(object):
+    def convertBST(self, root):
+        total = 0
+
+        def dfs(node):
+            nonlocal total
+            if not node:
+                return
+            dfs(node.right)
+            total += node.val
+            node.val = total
+            dfs(node.left)
+        dfs(root)
+        return root
