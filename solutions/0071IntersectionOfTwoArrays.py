@@ -19,10 +19,19 @@ https://leetcode.cn/problems/intersection-of-two-arrays/
   3. 返回要转成 list
 
 思路：set 交集，一行搞定
+
+Idea:
+  set 去重，& 求交集，再转回列表。
+
+Complexity:
+  Time: O(n+m)
+  Space: O(n+m)
+
+Submission Log:
+  2026-12-01: 首次提交，一次 AC
 """
 
 
 class Solution(object):
     def intersection(self, nums1, nums2):
-        # 在这里写代码
-        pass
+        return list(set(nums1)&set(nums2))
