@@ -21,10 +21,26 @@ https://leetcode.cn/problems/happy-number/
   4. n == 1 → True（在循环里判断或循环外判断都行）
 
 思路：不断算平方和，用 set 记录见过的数防死循环
+
+Idea:
+  不断算各位平方和，用 set 记录见过的数；
+  重复出现 = 陷入循环 → False；变成 1 → True。
+
+Complexity:
+  Time: O(log n) 每步
+  Space: O(log n)
+
+Submission Log:
+  2026-12-02: 首次提交，一次 AC
 """
 
 
 class Solution(object):
     def isHappy(self, n):
-        # 在这里写代码
-        pass
+        seen = set()
+        while n != 1:
+            if n in seen:
+                return False
+            seen.add(n)
+            n = sum(int(d)**2 for d in str(n))
+        return True

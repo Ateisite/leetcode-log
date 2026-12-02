@@ -1516,3 +1516,27 @@ class Solution(object):
             dfs(node.left)
         dfs(root)
         return root
+
+# === 第69题：两个数组的交集（#349） ===
+# 题目：返回两数组的交集（去重）
+# 示例：nums1=[1,2,2,1], nums2=[2,2] → [2]
+# 易错点：
+#   - 列表要先转 set 才能用 &（列表不支持 &）
+#   - 结果转回 list
+class Solution(object):
+    def intersection(self, nums1, nums2):
+        # 在这里默写
+        pass
+
+# === 第70题：从中序与后序遍历构造二叉树（#106） ===
+# 题目：给中序 inorder 和后序 postorder，构造二叉树返回根
+# 示例：inorder=[9,3,15,20,7], postorder=[9,15,7,20,3] → [3,9,20,null,null,15,7]
+# 易错点：
+#   - 后序「左→右→根」，最后一个是根
+#   - inorder.index(根)=左子树大小 idx
+#   - 后序：postorder[:idx] / postorder[idx:-1]（右子树别带根）
+#   - 中序：inorder[:idx] / inorder[idx+1:]
+class Solution(object):
+    def buildTree(self, inorder, postorder):
+        # 在这里默写
+        pass
