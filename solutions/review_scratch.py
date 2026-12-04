@@ -1525,8 +1525,7 @@ class Solution(object):
 #   - 结果转回 list
 class Solution(object):
     def intersection(self, nums1, nums2):
-        # 在这里默写
-        pass
+        return list(set(nums1) & set(nums2))
 
 # === 第70题：从中序与后序遍历构造二叉树（#106） ===
 # 题目：给中序 inorder 和后序 postorder，构造二叉树返回根
@@ -1538,8 +1537,18 @@ class Solution(object):
 #   - 中序：inorder[:idx] / inorder[idx+1:]
 class Solution(object):
     def buildTree(self, inorder, postorder):
-        # 在这里默写
-        pass
+        if not inorder:
+            return None
+        root_val = postorder[-1]
+        root = TreeNode(root_val)
+        idx = inorder.index(root_val)
+        left_in = inorder[:idx]
+        right_in = inorder[idx+1:]
+        left_post = postorder[:idx]
+        right_post = postorder[idx:-1]
+        root.left = self.buildTree(left_in,left_post)
+        root.right = self.buildTree(right_in,right_post)
+        return root
 
 # === 第71题：快乐数（#202） ===
 # 题目：各位平方和不断替换，变到1返回True，无限循环返回False
@@ -1549,8 +1558,13 @@ class Solution(object):
 #   - set 记录见过的数，重复出现 = 陷入循环 → False
 class Solution(object):
     def isHappy(self, n):
-        # 在这里默写
-        pass
+        seen = set()
+        while n != 1:
+            if n in seen:
+                return False
+            seen.add(n)
+            n = sum(int(d) ** 2 for d in str(n))
+        return True
 
 # === 第72题：删除二叉搜索树中的节点（#450） ===
 # 题目：删掉 BST 中值为 key 的节点，返回根节点
@@ -1561,5 +1575,46 @@ class Solution(object):
 #   - 递归结果接回 root.left/right，最后 return root
 class Solution(object):
     def deleteNode(self, root, key):
+        if not root:
+            return None
+        if root.val == key:
+            if not root.left and not root.right:
+                return None
+            if not root.left:
+                return root.right
+            if not root.right:
+                return root.left
+            min_node = root.right
+            while min_node.left:
+                min_node = min_node.left
+            root.val = min_node.val
+            root.right = self.deleteNode(root.right, min_node.val)
+            return root
+        if root.val < key:
+            root.right = self.deleteNode(root.right, key)
+        else:
+            root.left = self.deleteNode(root.left, key)
+        return root
+
+# === 第73题：两个数组的交集（#349） ===
+# 题目：返回两数组的交集（去重）
+# 示例：nums1=[1,2,2,1], nums2=[2,2] → [2]
+# 易错点：
+#   - 列表要先转 set 才能用 &（列表不支持 &）
+#   - 结果转回 list
+class Solution(object):
+    def intersection(self, nums1, nums2):
+        # 在这里默写
+        pass
+
+# === 第74题：四数相加 II（#454） ===
+# 题目：统计 A[i]+B[j]+C[k]+D[l]=0 的组合数
+# 示例：A=[1,2],B=[-2,-1],C=[-1,2],D=[0,2] → 2
+# 易错点：
+#   - 两两分组：A+B 的和存哈希表（值→次数）
+#   - 遍历 C+D，查 -(c+d)，找到加的是次数（不是+1）
+#   - count.get(s, 0) + 1 计数套路
+class Solution(object):
+    def fourSumCount(self, A, B, C, D):
         # 在这里默写
         pass
