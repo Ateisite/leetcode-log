@@ -6,7 +6,7 @@
 
 | Total | Easy | Medium | Hard |
 |-------|------|--------|------|
-| 72    | 48   | 24     | 0    |
+| 73    | 48   | 25     | 0    |
 
 ---
 
@@ -95,6 +95,25 @@
 | # | Title | Difficulty | Topics | Time | Status |
 |---|-------|------------|--------|------|--------|
 | 117 | Populating Next Right Pointers in Each Node II | Medium | Binary Tree, BFS | 5 min | ✅ |
+
+---
+
+## 2026-12-04
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 454 | 4Sum II | Medium | Hash Table | 25 min | ✅ |
+
+---
+
+## 2026-12-03（清仓复习日）
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 450 | Delete Node in a BST | Medium | Binary Tree, BST | 15 min | ✅ (复习) |
+| 202 | Happy Number | Easy | Hash Table, Set | 15 min | ✅ (复习) |
+| 349 | Intersection of Two Arrays | Easy | Hash Table, Set | 5 min | ✅ (复习) |
+| 106 | Construct BT from Inorder and Postorder | Medium | Binary Tree | 15 min | ✅ (复习) |
 
 ---
 

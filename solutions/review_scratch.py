@@ -1540,3 +1540,26 @@ class Solution(object):
     def buildTree(self, inorder, postorder):
         # 在这里默写
         pass
+
+# === 第71题：快乐数（#202） ===
+# 题目：各位平方和不断替换，变到1返回True，无限循环返回False
+# 示例：n=19 → 82 → 68 → 100 → 1 → True
+# 易错点：
+#   - 各位平方和：sum(int(d) ** 2 for d in str(n))
+#   - set 记录见过的数，重复出现 = 陷入循环 → False
+class Solution(object):
+    def isHappy(self, n):
+        # 在这里默写
+        pass
+
+# === 第72题：删除二叉搜索树中的节点（#450） ===
+# 题目：删掉 BST 中值为 key 的节点，返回根节点
+# 示例：root=[5,3,6,2,4,null,7], key=3 → [5,4,6,2,null,null,7]
+# 易错点：
+#   - 5种情况：没找到/叶子/只有右/只有左/两个都有
+#   - 两个都有：右子树最小值（一直往左）覆盖当前值，再递归删它
+#   - 递归结果接回 root.left/right，最后 return root
+class Solution(object):
+    def deleteNode(self, root, key):
+        # 在这里默写
+        pass

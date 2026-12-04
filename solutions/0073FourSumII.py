@@ -18,10 +18,32 @@ https://leetcode.cn/problems/4sum-ii/
   4. 找到时加的是**出现次数**（不是 +1）
 
 思路：两两分组，哈希表存 A+B 的和
+
+Idea:
+  A+B 的所有和存哈希表（值→次数），
+  再遍历 C+D，查 -(c+d) 的次数累加。
+
+Complexity:
+  Time: O(n²)
+  Space: O(n²)
+
+Submission Log:
+  2026-12-04: 首次提交，一次 AC
 """
 
 
 class Solution(object):
     def fourSumCount(self, A, B, C, D):
-        # 在这里写代码
-        pass
+        count = {}
+        for a in A:
+            for b in B:
+                s = a + b
+                count[s] = count.get(s,0)+1
+        result = 0
+        for c in C:
+            for d in D:
+                need = -(c+d)
+                if need in count:
+                    result += count[need]
+        return result
+
