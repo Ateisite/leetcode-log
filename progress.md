@@ -6,7 +6,7 @@
 
 | Total | Easy | Medium | Hard |
 |-------|------|--------|------|
-| 73    | 48   | 25     | 0    |
+| 75    | 49   | 26     | 0    |
 
 ---
 
@@ -98,10 +98,19 @@
 
 ---
 
+## 2026-12-05
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 15 | 3Sum | Medium | Array, Sorting, Two Pointers | 40 min | ✅ |
+
+---
+
 ## 2026-12-04
 
 | # | Title | Difficulty | Topics | Time | Status |
 |---|-------|------------|--------|------|--------|
+| 383 | Ransom Note | Easy | Hash Table, String | 15 min | ✅ |
 | 454 | 4Sum II | Medium | Hash Table | 25 min | ✅ |
 
 ---

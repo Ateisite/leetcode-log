@@ -21,10 +21,27 @@ https://leetcode.cn/problems/ransom-note/
   4. 全部够用 → True
 
 思路：哈希计数（和 #454 的 count.get 是一个套路）
+
+Idea:
+  统计 magazine 每个字符的库存；
+  遍历 ransomNote 每用一个减一，库存变负 → False。
+
+Complexity:
+  Time: O(n+m)
+  Space: O(1)（26 个字母）
+
+Submission Log:
+  2026-12-04: 首次提交，一次 AC
 """
 
 
 class Solution(object):
     def canConstruct(self, ransomNote, magazine):
-        # 在这里写代码
-        pass
+        counts = {}
+        for c in magazine:
+            counts[c] = counts.get(c,0)+1
+        for c in ransomNote:
+            counts[c] = counts.get(c,0)-1
+            if counts[c] < 0:
+                return False
+        return True
