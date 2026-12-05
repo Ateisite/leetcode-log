@@ -1604,8 +1604,7 @@ class Solution(object):
 #   - 结果转回 list
 class Solution(object):
     def intersection(self, nums1, nums2):
-        # 在这里默写
-        pass
+        return list(set(nums1)&set(nums2))
 
 # === 第74题：四数相加 II（#454） ===
 # 题目：统计 A[i]+B[j]+C[k]+D[l]=0 的组合数
@@ -1616,5 +1615,38 @@ class Solution(object):
 #   - count.get(s, 0) + 1 计数套路
 class Solution(object):
     def fourSumCount(self, A, B, C, D):
+        count = {}
+        for a in A:
+            for b in B:
+                s = a + b
+                count[s] = count.get(s,0)+1
+        result = 0
+        for c in C:
+            for d in D:
+                target = -(c + d)
+                if target in count:
+                    result += count[target]
+        return result
+
+# === 第75题：赎金信（#383） ===
+# 题目：判断 ransomNote 能否由 magazine 里的字符组成（每个只能用一次）
+# 示例：ransomNote="aa", magazine="aab" → True；"aa"+"ab" → False
+# 易错点：
+#   - 统计 magazine 库存：counts[c] = counts.get(c,0)+1
+#   - 赎金信每用一个减一，库存<0 → False
+class Solution(object):
+    def canConstruct(self, ransomNote, magazine):
+        # 在这里默写
+        pass
+
+# === 第76题：将有序数组转换为二叉搜索树（#108） ===
+# 题目：升序数组转高度平衡的 BST
+# 示例：nums=[-10,-3,0,5,9] → [0,-3,9,-10,null,5]
+# 易错点：
+#   - mid = len(nums) // 2，中间元素当根
+#   - nums[:mid] 给左子树，nums[mid+1:] 给右子树
+#   - 空数组返回 None
+class Solution(object):
+    def sortedArrayToBST(self, nums):
         # 在这里默写
         pass
