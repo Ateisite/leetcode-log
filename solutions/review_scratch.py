@@ -1650,3 +1650,28 @@ class Solution(object):
     def sortedArrayToBST(self, nums):
         # 在这里默写
         pass
+
+# === 第75题：三数之和（#15） ===
+# 题目：找出所有和为 0 的不重复三元组
+# 示例：nums=[-1,0,1,2,-1,-4] → [[-1,-1,2],[-1,0,1]]
+# 易错点：
+#   - 先排序
+#   - 固定 i，双指针 L=i+1 / R=末尾往中间夹
+#   - 去重三处：i 跳重复、找到后 L/R 各跳重复
+#   - nums[i] > 0 可 break（此时 res 可能已有答案，别 return []）
+class Solution(object):
+    def threeSum(self, nums):
+        # 在这里默写
+        pass
+
+# === 第76题：四数相加 II（#454） ===
+# 题目：统计 A[i]+B[j]+C[k]+D[l]=0 的组合数
+# 示例：A=[1,2],B=[-2,-1],C=[-1,2],D=[0,2] → 2
+# 易错点：
+#   - 两两分组：A+B 的和存哈希表（值→次数）
+#   - 遍历 C+D，查 -(c+d)，找到加的是次数（不是+1）
+#   - count.get(s, 0) + 1 计数套路
+class Solution(object):
+    def fourSumCount(self, A, B, C, D):
+        # 在这里默写
+        pass
