@@ -22,10 +22,35 @@ https://leetcode.cn/problems/binary-search/
   6. 循环条件：left <= right（注意有等号！）
 
 思路：二分查找 —— 每次砍一半，O(log n)
+
+Idea:
+  用 left / right 圈住「还没被排除的区间」，取中点 mid 跟 target 比：
+  相等就返回；target 更大说明答案在右半边，把 left 挪到 mid+1；
+  更小说明在左半边，把 right 挪到 mid-1。区间空了（left > right）就是没找到。
+
+  区间写法 left=0, right=len-1 = 左闭右闭 [left, right]，
+  所以 while 用 left <= right —— left==right 时区间还剩 1 个元素，必须再比一次。
+
+Complexity:
+  Time: O(log n) —— 每轮砍掉一半
+  Space: O(1) —— 只有 left / right / mid 三个变量
+
+Submission Log:
+  2026-12-08: 首次提交 AC（踩坑：mid 写在循环外只算一次 → 死循环；漏 return -1；
+              多写了 nums[0]/nums[-1] 越界预处理，空数组会 IndexError）
 """
 
 
 class Solution(object):
     def search(self, nums, target):
-        # 在这里写代码
-        pass
+        left, right = 0, len(nums)-1
+        
+        while left <= right:
+            mid = (left + right)//2
+            if nums[mid] == target:
+                return mid
+            elif nums[mid] >  target:
+                right = mid - 1
+            elif nums[mid] < target:
+                left = mid + 1
+        return -1

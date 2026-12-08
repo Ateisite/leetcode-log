@@ -98,12 +98,20 @@
 
 ---
 
+## 2026-12-08
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 704 | Binary Search | Easy | Array, Binary Search, Two Pointers | 15 min | ✅ |
+| — | 复习 #236 Lowest Common Ancestor + #349 Intersection of Arrays | — | Review | 25 min | ✅ |
+
+---
+
 ## 2026-12-07
 
 | # | Title | Difficulty | Topics | Time | Status |
 |---|-------|------------|--------|------|--------|
 | 344 | Reverse String | Easy | String, Two Pointers | 10 min | ✅ |
-| 704 | Binary Search | Easy | Array, Binary Search | — | 📝 待写（12-08） |
 
 ---
 
