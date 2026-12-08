@@ -12,29 +12,27 @@ class Solution(object):
     def fourSum(self, nums, target):
         nums.sort()
         n = len(nums)
-        result = []
+        res = []
 
-        for i in range(n - 3):                            # 第 1 个数
-            if i > 0 and nums[i] == nums[i - 1]:          # i 去重
+        for i in range(n-3):
+            if i > 0 and nums[i] == nums[i-1]:
                 continue
-            for j in range(i + 1, n - 2):                 # 第 2 个数
-                if j > i + 1 and nums[j] == nums[j - 1]:  # j 去重
+            for j in range(i+1,n-2):
+                if j > i+1 and nums[j] == nums[j-1]:
                     continue
-
-                left, right = j + 1, n - 1                # 双指针找后两个
+                left, right = j + 1, n-1
                 while left < right:
-                    total = nums[i] + nums[j] + nums[left] + nums[right]
-                    if total == target:
-                        result.append([nums[i], nums[j], nums[left], nums[right]])
+                    s = nums[i] + nums[j] + nums[left] + nums[right]
+                    if s < target:
+                        left += 1
+                    elif s > target:
+                        right -= 1 
+                    elif s == target:
+                        res.append([nums[i], nums[j], nums[left], nums[right]] )
+                        while left < right and nums[left+1] == nums[left]: left += 1
+                        while left < right and nums[right-1] == nums[right]:right -= 1
                         left += 1
                         right -= 1
-                        while left < right and nums[left] == nums[left - 1]:
-                            left += 1
-                        while left < right and nums[right] == nums[right + 1]:
-                            right -= 1
-                    elif total < target:
-                        left += 1
-                    else:
-                        right -= 1
+        return res
 
-        return result
+

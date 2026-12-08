@@ -98,6 +98,23 @@
 
 ---
 
+## 2026-12-07
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 344 | Reverse String | Easy | String, Two Pointers | 10 min | ✅ |
+| 704 | Binary Search | Easy | Array, Binary Search | — | 📝 待写（12-08） |
+
+---
+
+## 2026-12-06
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 18 | 4Sum | Medium | Array, Sorting, Two Pointers | 60 min | ✅ |
+
+---
+
 ## 2026-12-05
 
 | # | Title | Difficulty | Topics | Time | Status |

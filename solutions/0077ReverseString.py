@@ -17,10 +17,23 @@ https://leetcode.cn/problems/reverse-string/
   4. 这题不需要 return（原地修改）
 
 思路：双指针，两端交换，往中间走
+
+Idea:
+  left 从头 right 从尾，交换后各往中间走一步，相遇即完成。
+
+Complexity:
+  Time: O(n)
+  Space: O(1) — 原地交换
+
+Submission Log:
+  2026-12-07: 首次提交，一次 AC（双指针首次实战）
 """
 
 
 class Solution(object):
     def reverseString(self, s):
-        # 在这里写代码
-        pass
+        left, right = 0,len(s)-1
+        while left < right:
+            s[left], s[right] = s[right], s[left]
+            left += 1
+            right -= 1

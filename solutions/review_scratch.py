@@ -1636,8 +1636,15 @@ class Solution(object):
 #   - 赎金信每用一个减一，库存<0 → False
 class Solution(object):
     def canConstruct(self, ransomNote, magazine):
-        # 在这里默写
-        pass
+        count = {}
+        for c in magazine:
+            count[c] = count.get(c,0) + 1
+
+        for c in ransomNote:
+            count[c] = count.get(c,0) - 1
+            if count[c] < 0:
+                return False
+        return True
 
 # === 第76题：将有序数组转换为二叉搜索树（#108） ===
 # 题目：升序数组转高度平衡的 BST
@@ -1648,30 +1655,37 @@ class Solution(object):
 #   - 空数组返回 None
 class Solution(object):
     def sortedArrayToBST(self, nums):
+        if not nums:
+            return None
+        mid = len(nums) // 2
+        root = TreeNode(nums[mid])
+        root.left = self.sortedArrayToBST(nums[:mid])
+        root.right = self.sortedArrayToBST(nums[mid+1:])
+        return root
+
+# === 第77题：二叉树的最近公共祖先（#236） ===
+# 题目：给二叉树和两个节点 p、q，返回它们的最近公共祖先
+# 示例：root=[3,5,1,6,2,0,8,null,null,7,4], p=5, q=1 → 3
+# 易错点：
+#   - 递归出口：root 为空 / root 就是 p / root 就是 q → 直接返回 root
+#   - 左右都非空 → 当前 root 就是 LCA
+#   - 只有一边非空 → 把非空的那边**往上递**
+#   - 单边找到的那个返回的可能是「p/q 本人」而不是 LCA，靠上层判断
+class Solution(object):
+    def lowestCommonAncestor(self, root, p, q):
         # 在这里默写
         pass
 
-# === 第75题：三数之和（#15） ===
-# 题目：找出所有和为 0 的不重复三元组
-# 示例：nums=[-1,0,1,2,-1,-4] → [[-1,-1,2],[-1,0,1]]
+# === 第78题：两个数组的交集（#349） ===
+# 题目：返回两数组的交集（去重，顺序随意）
+# 示例：nums1=[1,2,2,1], nums2=[2,2] → [2]
 # 易错点：
-#   - 先排序
-#   - 固定 i，双指针 L=i+1 / R=末尾往中间夹
-#   - 去重三处：i 跳重复、找到后 L/R 各跳重复
-#   - nums[i] > 0 可 break（此时 res 可能已有答案，别 return []）
+#   - 列表要先转 set 才能用 &（列表不支持 &）
+#   - 结果要转回 list
+#   - 别写成 set(nums1 & nums2)
 class Solution(object):
-    def threeSum(self, nums):
+    def intersection(self, nums1, nums2):
         # 在这里默写
         pass
 
-# === 第76题：四数相加 II（#454） ===
-# 题目：统计 A[i]+B[j]+C[k]+D[l]=0 的组合数
-# 示例：A=[1,2],B=[-2,-1],C=[-1,2],D=[0,2] → 2
-# 易错点：
-#   - 两两分组：A+B 的和存哈希表（值→次数）
-#   - 遍历 C+D，查 -(c+d)，找到加的是次数（不是+1）
-#   - count.get(s, 0) + 1 计数套路
-class Solution(object):
-    def fourSumCount(self, A, B, C, D):
-        # 在这里默写
-        pass
+        
