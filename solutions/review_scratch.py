@@ -1673,9 +1673,13 @@ class Solution(object):
 #   - 单边找到的那个返回的可能是「p/q 本人」而不是 LCA，靠上层判断
 class Solution(object):
     def lowestCommonAncestor(self, root, p, q):
-        # 在这里默写
-        pass
-
+        if not root or root == p or root == q:
+            return root
+        left = self.lowestCommonAncestor(root.left, p, q)
+        right = self.lowestCommonAncestor(root.right, p, q)
+        if left and right:
+            return root
+        return  left if left else right
 # === 第78题：两个数组的交集（#349） ===
 # 题目：返回两数组的交集（去重，顺序随意）
 # 示例：nums1=[1,2,2,1], nums2=[2,2] → [2]
@@ -1685,7 +1689,6 @@ class Solution(object):
 #   - 别写成 set(nums1 & nums2)
 class Solution(object):
     def intersection(self, nums1, nums2):
-        # 在这里默写
-        pass
+        return list(set(nums1) & set(nums2))
 
         
