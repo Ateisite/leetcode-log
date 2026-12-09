@@ -1691,4 +1691,28 @@ class Solution(object):
     def intersection(self, nums1, nums2):
         return list(set(nums1) & set(nums2))
 
-        
+# === 第77题：二叉搜索树的最近公共祖先（#235） ===
+# 题目：给 BST 和节点 p、q，找最近公共祖先
+# 示例：root=[6,2,8,0,4,7,9,null,null,3,5], p=2, q=8 → 6
+# 易错点：
+#   - p、q 是节点，比较用 p.val / q.val
+#   - 都小于 root → 往左；都大于 root → 往右
+#   - 否则（分居两侧）→ root 就是 LCA
+class Solution(object):
+    def lowestCommonAncestor(self, root, p, q):
+        # 在这里默写
+        pass
+
+# === 第78题：二分查找（#704） ===
+# 题目：升序数组里找 target 的下标，找不到返回 -1
+# 示例：nums=[-1,0,3,5,9,12], target=9 → 4
+# 易错点：
+#   - mid = (left+right)//2 要放进 while 循环里（每次重新取）
+#   - 循环条件：left <= right（带等号）
+#   - 找到 nums[mid]==target → return mid
+#   - nums[mid]<target → left=mid+1；>target → right=mid-1
+#   - 循环走完没找到 → return -1
+class Solution(object):
+    def search(self, nums, target):
+        # 在这里默写
+        pass
