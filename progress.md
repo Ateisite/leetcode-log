@@ -6,7 +6,7 @@
 
 | Total | Easy | Medium | Hard |
 |-------|------|--------|------|
-| 75    | 49   | 26     | 0    |
+| 76    | 50   | 26     | 0    |
 
 ---
 
@@ -104,6 +104,14 @@
 |---|-------|------------|--------|------|--------|
 | 704 | Binary Search | Easy | Array, Binary Search, Two Pointers | 15 min | ✅ |
 | — | 复习 #236 Lowest Common Ancestor + #349 Intersection of Arrays | — | Review | 25 min | ✅ |
+
+---
+
+## 2026-12-09
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 27  | Remove Element | Easy | Array, Two Pointers | 10 min | ✅ |
 
 ---
 
