@@ -102,9 +102,19 @@
 
 | # | Title | Difficulty | Topics | Time | Status |
 |---|-------|------------|--------|------|--------|
+| 209 | Minimum Size Subarray Sum | Medium | Array, Sliding Window | — | 📝 待写 |
+
+> 两道重默（#27 / #344）还没做
+
+---
+
+## 2026-12-10
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
 | 977 | Squares of a Sorted Array | Easy | Array, Two Pointers | 25 min | ✅ |
 
-> 补 12-10 欠的新题；两道重默（#27 / #344）还没做
+> 12-11 补做 AC；当天还默写了 #701 ✅ / #27 ❌ / #344 ❌
 
 ---
 
