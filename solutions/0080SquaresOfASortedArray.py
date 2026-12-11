@@ -24,10 +24,39 @@ https://leetcode.cn/problems/squares-of-a-sorted-array/
   5. 注意题目要的是新数组，不用原地改 nums
 
 思路：双指针从两头往中间夹，谁绝对值大谁先填到结果末尾 → O(n)
+
+Idea:
+  nums 是升序，但平方后最大的值一定在**两头**（负数平方会变大）。
+  所以 left=0 / right=len-1，每轮比 abs(nums[left]) 和 abs(nums[right])，
+  谁大就把它平方后写进 result 的**最后一格**，然后指针往中间走一格。
+  n 从 len-1 开始递减，最终 left==right 时把最后 1 个元素填进 result[0]。
+
+  两个量别混用：result 的长度是 len(nums)（这里写成 n+1），
+  n 只是「当前要填的下标」。
+
+Complexity:
+  Time: O(n) —— 每个元素只被写一次
+  Space: O(n) —— 结果数组（不算返回值则是 O(1)）
+
+Submission Log:
+  2026-12-11: 首次提交 AC（踩坑：abs(left) 比成了下标而不是数值；
+              result[n] 越界；if/else 两条分支下标口径不一致；
+              while 漏等号少填一格；n 改成 len-1 后 result 长度跟着变短）
 """
 
 
 class Solution(object):
     def sortedSquares(self, nums):
-        # 在这里写代码
-        pass
+        n = len(nums) - 1
+        result = [0] * (n + 1)
+        left, right = 0, len(nums) - 1
+        while left <= right:
+          if abs(nums[left]) >= abs(nums[right]):
+              result[n] = nums[left] ** 2
+              left += 1
+          else:
+              result[n] = nums[right] ** 2
+              right -= 1
+          n -= 1
+        return result
+            

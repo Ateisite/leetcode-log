@@ -98,6 +98,16 @@
 
 ---
 
+## 2026-12-11
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 977 | Squares of a Sorted Array | Easy | Array, Two Pointers | 25 min | ✅ |
+
+> 补 12-10 欠的新题；两道重默（#27 / #344）还没做
+
+---
+
 ## 2026-12-08
 
 | # | Title | Difficulty | Topics | Time | Status |
