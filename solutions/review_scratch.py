@@ -1700,9 +1700,14 @@ class Solution(object):
 #   - 否则（分居两侧）→ root 就是 LCA
 class Solution(object):
     def lowestCommonAncestor(self, root, p, q):
-        # 在这里默写
-        pass
+        if not root or root == q or root == p:
+            return root
+        left = self.lowestCommonAncestor(root.left, p, q)
+        right = self.lowestCommonAncestor(root.right, p, q)
 
+        if left and right :
+            return root
+        return left if left else right
 # === 第78题：二分查找（#704） ===
 # 题目：升序数组里找 target 的下标，找不到返回 -1
 # 示例：nums=[-1,0,3,5,9,12], target=9 → 4
@@ -1714,5 +1719,90 @@ class Solution(object):
 #   - 循环走完没找到 → return -1
 class Solution(object):
     def search(self, nums, target):
+        left, right = 0, len(nums)-1
+        while left <= right:
+            mid = (left + right) // 2
+            if nums[mid] == target:
+                return mid
+            elif nums[mid] > target:
+                right = mid - 1
+            elif nums[mid] < target:
+                left = mid + 1
+        return -1
+
+# === 第79题：移除元素（#27） ===
+# 题目：原地移除等于 val 的元素，返回新长度
+# 示例：nums=[3,2,2,3], val=3 → 2
+# 易错点：
+#   - 双指针：fast 遍历/slow 记录留的位置
+#   - nums[fast] != val 才挪：nums[slow] = nums[fast]，slow += 1
+#   - 返回 slow 是新长度，不返回数组
+class Solution(object):
+    def removeElement(self, nums, val):
+        slow = 0
+        for fast in range(len(nums)-1):
+            if nums[fast] != val:
+                nums[slow] = nums[fast]
+                slow += 1
+        return slow
+       
+# === 第80题：反转字符串（#344） ===
+# 题目：原地反转字符数组 s
+# 示例：["h","e","l","l","o"] → ["o","l","l","e","h"]
+# 易错点：
+#   - 双指针 left=0 / right=len-1
+#   - 交换：s[left], s[right] = s[right], s[left]
+#   - while left < right，往中间走
+#   - 不用 return（原地改）
+class Solution(object):
+    def reverseString(self, s):
+        left, right = 0, len(s)-1
+        while left < right:
+            s[left], s[right] = s[right], s[left]
+            left += 1
+            right -= 1
+
+            
+# === 第81题：二叉搜索树的插入操作（#701） ===
+# 题目：往 BST 插入一个值，返回根节点
+# 示例：root=[4,2,7,1,3], val=5 → [4,2,7,1,3,5]
+# 易错点：
+#   - 空节点 = 插入位置 → 新建节点返回（TreeNode）
+#   - val < root.val 往左，> 往右
+#   - 递归结果必须接回 root.left / root.right
+#   - 最后 return root
+class Solution(object):
+    def insertIntoBST(self, root, val):
+        if not root:
+            return TreeNode(val)
+        if val < root.val:
+            root.left = self.insertIntoBST(root.left, val)
+        if val > root.val:
+            root.right = self.insertIntoBST(root.right, val)
+        return root
+        
+
+# === 第82题：移除元素（#27）重默 ===
+# 题目：原地删掉所有等于 val 的元素，返回新长度（元素顺序可乱，只看前 k 个）
+# 示例：nums=[3,2,2,3], val=3 → k=2，nums 前两个变成 [2,2]
+# 易错点：
+#   - fast 要遍历**整个数组**：range(len(nums))，写成 len(nums)-1 会漏掉最后一个
+#   - 只有 nums[fast] != val 才赋值：nums[slow] = nums[fast]，然后 slow += 1
+#   - 返回 slow（新长度），不是数组
+class Solution(object):
+    def removeElement(self, nums, val):
+        # 在这里默写
+        pass
+
+# === 第83题：反转字符串（#344）重默 ===
+# 题目：原地反转字符数组 s
+# 示例：["h","e","l","l","o"] → ["o","l","l","e","h"]
+# 易错点：
+#   - 参数名是 s，不是 nums（上一版写成 len(nums) → NameError）
+#   - left=0 / right=len(s)-1，交换后两人各往中间走一步
+#   - while left < right，相遇就停
+#   - 不用 return（原地改）
+class Solution(object):
+    def reverseString(self, s):
         # 在这里默写
         pass
