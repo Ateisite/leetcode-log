@@ -1,4 +1,4 @@
- """
+"""
 复习默写 — 白纸写，不看笔记
 写完让 Claude 对照
 
@@ -927,7 +927,7 @@ class Solution(object):
 #   - 前序：preorder[1:idx+1] / preorder[idx+1:]
 #   - 中序：inorder[:idx] / inorder[idx+1:]
 #   - 空数组返回 None
-Definition for a binary tree node.
+# Definition for a binary tree node.
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
@@ -1804,5 +1804,31 @@ class Solution(object):
 #   - 不用 return（原地改）
 class Solution(object):
     def reverseString(self, s):
+        # 在这里默写
+        pass
+
+# === 第84题：二分查找（#704） ===
+# 题目：升序数组 nums 中找 target 的下标，找不到返回 -1
+# 示例：nums=[-1,0,3,5,9,12], target=9 → 4；target=2 → -1
+# 易错点：
+#   - mid 必须在 while 循环**里面**重算，写在循环外 → 死循环
+#   - 区间定义要统一：right=len(nums)-1 配 while left <= right（左闭右闭）
+#   - 循环结束后要 return -1，否则找不到时返回 None
+#   - 不要写 nums[0]>target 之类的预处理，空数组会 IndexError
+class Solution(object):
+    def search(self, nums, target):
+        # 在这里默写
+        pass
+
+# === 第85题：有序数组的平方（#977） ===
+# 题目：升序数组 nums，返回每个数平方后**升序**的结果
+# 示例：[-4,-1,0,3,10] → [0,1,9,16,100]
+# 易错点：
+#   - 比较的是**数值**的绝对值：abs(nums[left]) vs abs(nums[right])，不是 abs(left)
+#   - 平方后最大值一定在两头 → 从后往前填，k 从 len(nums)-1 开始往 0 走
+#   - 数组长度用 len(nums)，k 是"当前要填的下标"，别让两个含义共用一个变量
+#   - while left <= right，带等号：left==right 时还剩最后一个元素要填 result[0]
+class Solution(object):
+    def sortedSquares(self, nums):
         # 在这里默写
         pass
