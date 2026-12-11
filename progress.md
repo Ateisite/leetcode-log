@@ -102,9 +102,10 @@
 
 | # | Title | Difficulty | Topics | Time | Status |
 |---|-------|------------|--------|------|--------|
-| 209 | Minimum Size Subarray Sum | Medium | Array, Sliding Window | — | 📝 待写 |
+| 209 | Minimum Size Subarray Sum | Medium | Array, Sliding Window | 40 min | ✅ |
 
-> 两道重默（#27 / #344）还没做
+> 复习 2/2：#704 二分查找 ✅、#977 有序数组的平方 ✅
+> 第一道滑动窗口；框架由 Claude 给，两处关键空格自己填
 
 ---
 
