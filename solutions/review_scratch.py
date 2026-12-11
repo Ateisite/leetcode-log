@@ -1782,31 +1782,6 @@ class Solution(object):
         return root
         
 
-# === 第82题：移除元素（#27）重默 ===
-# 题目：原地删掉所有等于 val 的元素，返回新长度（元素顺序可乱，只看前 k 个）
-# 示例：nums=[3,2,2,3], val=3 → k=2，nums 前两个变成 [2,2]
-# 易错点：
-#   - fast 要遍历**整个数组**：range(len(nums))，写成 len(nums)-1 会漏掉最后一个
-#   - 只有 nums[fast] != val 才赋值：nums[slow] = nums[fast]，然后 slow += 1
-#   - 返回 slow（新长度），不是数组
-class Solution(object):
-    def removeElement(self, nums, val):
-        # 在这里默写
-        pass
-
-# === 第83题：反转字符串（#344）重默 ===
-# 题目：原地反转字符数组 s
-# 示例：["h","e","l","l","o"] → ["o","l","l","e","h"]
-# 易错点：
-#   - 参数名是 s，不是 nums（上一版写成 len(nums) → NameError）
-#   - left=0 / right=len(s)-1，交换后两人各往中间走一步
-#   - while left < right，相遇就停
-#   - 不用 return（原地改）
-class Solution(object):
-    def reverseString(self, s):
-        # 在这里默写
-        pass
-
 # === 第84题：二分查找（#704） ===
 # 题目：升序数组 nums 中找 target 的下标，找不到返回 -1
 # 示例：nums=[-1,0,3,5,9,12], target=9 → 4；target=2 → -1
