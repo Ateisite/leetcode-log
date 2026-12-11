@@ -1792,8 +1792,16 @@ class Solution(object):
 #   - 不要写 nums[0]>target 之类的预处理，空数组会 IndexError
 class Solution(object):
     def search(self, nums, target):
-        # 在这里默写
-        pass
+        left, right = 0, len(nums) - 1
+        while left <= right:
+            mid = (left + right) // 2
+            if nums[mid] < target:
+                left = mid + 1
+            elif nums[mid] > target:
+                right = mid -1
+            elif nums[mid] == target:
+                return mid
+        return -1
 
 # === 第85题：有序数组的平方（#977） ===
 # 题目：升序数组 nums，返回每个数平方后**升序**的结果
@@ -1805,5 +1813,16 @@ class Solution(object):
 #   - while left <= right，带等号：left==right 时还剩最后一个元素要填 result[0]
 class Solution(object):
     def sortedSquares(self, nums):
-        # 在这里默写
-        pass
+        size = len(nums)
+        k = len(nums) - 1
+        result = [0] * size
+        left, right = 0, k
+        while left <= right:
+            if abs(nums[left]) >= abs(nums[right]):
+                result[k] = nums[left] ** 2
+                left += 1
+            else:
+                result[k] = nums[right] ** 2
+                right -= 1
+            k -= 1
+        return result
