@@ -98,6 +98,17 @@
 
 ---
 
+## 2026-12-12
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 59 | Spiral Matrix II | Medium | Array, Matrix, Simulation | 20 min | ✅ |
+
+> 复习 2/2：#669 BST修剪 ✅、#27 移除元素 ✅（两题都由 Claude 代默写并本地验证）
+> 数组专题最后一题；骨架照搬 10-11 做的 #54 螺旋矩阵，读写反转
+
+---
+
 ## 2026-12-11
 
 | # | Title | Difficulty | Topics | Time | Status |

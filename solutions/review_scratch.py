@@ -1826,3 +1826,43 @@ class Solution(object):
                 right -= 1
             k -= 1
         return result
+
+# === 第86题：修剪二叉搜索树（#669） ===
+# 【12-12 · +15天复习】写在这，不要改第61题
+# 题目：修剪 BST，使所有节点值都在 [low, high] 内
+# 示例：root=[1,0,2], low=1, high=2 → [1,null,2]
+# 易错点：
+#   - 根<low → 左子树全<low，扔左看右：return self.trimBST(root.right, low, high)
+#   - 根>high → 右子树全>high，扔右看左：return self.trimBST(root.left, low, high)
+#   - 在范围内 → 保留根，递归修剪左右，结果要接回 root.left / root.right
+#   - 最后 return root；空树返回 None
+class Solution(object):
+    def trimBST(self, root, low, high):
+        if not root:
+            return None
+        if root.val < low:                     # 根太小 → 左子树全废，只看右
+            return self.trimBST(root.right, low, high)
+        if root.val > high:                    # 根太大 → 右子树全废，只看左
+            return self.trimBST(root.left, low, high)
+        root.left = self.trimBST(root.left, low, high)     # 在范围内：保留根，左右分别修剪后接回
+        root.right = self.trimBST(root.right, low, high)
+        return root
+
+# === 第87题：移除元素（#27） ===
+# 【12-12 · +3天复习】写在这，不要改第79题；参考解在 solutions/0079RemoveElement.py
+# 题目：原地移除等于 val 的元素，返回新长度
+# 示例：nums=[3,2,2,3], val=3 → 2
+# 易错点：
+#   - 双指针：fast 遍历 / slow 记录"下一个该放的位置"
+#   - fast 必须遍历整个数组：range(len(nums))，写成 len(nums)-1 会漏最后一个
+#     （[1] val=3 会返回 0，[4,5] val=4 会返回 0，都是错的）
+#   - nums[fast] != val 才挪：nums[slow] = nums[fast]，slow += 1
+#   - 返回 slow（新长度），不返回数组
+class Solution(object):
+    def removeElement(self, nums, val):
+        slow = 0
+        for fast in range(len(nums)):          # 必须遍历整个数组，不能写 len(nums)-1
+            if nums[fast] != val:
+                nums[slow] = nums[fast]
+                slow += 1
+        return slow
