@@ -1866,3 +1866,76 @@ class Solution(object):
                 nums[slow] = nums[fast]
                 slow += 1
         return slow
+
+# === 第88题：螺旋矩阵 II（#59） ===
+# 【12-13 · +1天复习】写在这，不要改前面写过的题
+# 题目：给你正整数 n，生成 n×n 矩阵，元素按 1 到 n² 顺时针螺旋排列
+# 示例：n=3 → [[1,2,3],[8,9,4],[7,6,5]]；n=1 → [[1]]
+# 易错点：
+#   - 建矩阵必须用列表推导式 [[0]*n for _ in range(n)]，
+#     不能用 [[0]*n]*n（n 行会指向同一个列表，写一格所有行都变）
+#   - 四个边界 top/bottom/left/right，每圈走四段：
+#     ① 左→右（行=top） ② 上→下（列=right） ③ 右→左（行=bottom） ④ 下→上（列=left）
+#   - 每段走完立刻收缩对应边界：top+=1 / right-=1 / bottom-=1 / left+=1
+#   - 每段之后要 break 检查（top>bottom 或 left>right），防止只剩一行/一列时重复走
+#   - range 用左闭右闭：range(left, right+1)；倒着走：range(right, left-1, -1)
+#   - 每格两件事：matrix[行][列] = num，然后 num += 1；循环条件 num <= n*n
+class Solution(object):
+    def generateMatrix(self, n):
+        matrix = [[0] * n for _ in range(n)]   # 必须用推导式，每行独立
+        top, bottom = 0, n - 1
+        left, right = 0, n - 1
+        num = 1
+        while num <= n * n:
+            for j in range(left, right + 1):           # ① 左→右（行=top）
+                matrix[top][j] = num
+                num += 1
+            top += 1
+            if top > bottom:
+                break
+
+            for j in range(top, bottom + 1):           # ② 上→下（列=right）
+                matrix[j][right] = num
+                num += 1
+            right -= 1
+            if left > right:
+                break
+
+            for j in range(right, left - 1, -1):       # ③ 右→左（行=bottom）
+                matrix[bottom][j] = num
+                num += 1
+            bottom -= 1
+            if top > bottom:
+                break
+
+            for i in range(bottom, top - 1, -1):       # ④ 下→上（列=left）
+                matrix[i][left] = num
+                num += 1
+            left += 1
+        return matrix
+
+# === 第89题：有序数组的平方（#977） ===
+# 【12-13 · +3天复习】写在这，不要改第85题；参考解在 solutions/0080SquaresOfASortedArray.py
+# 题目：升序数组 nums，返回每个数平方后**升序**的结果
+# 示例：[-4,-1,0,3,10] → [0,1,9,16,100]
+# 易错点：
+#   - 比较的是**数值**的绝对值：abs(nums[left]) vs abs(nums[right])，不是 abs(left)
+#   - 平方后最大值一定在两头 → 从后往前填，k 从 len(nums)-1 开始往 0 走
+#   - size 管长度、k 管下标，别让一个变量同时表示两件事
+#   - while left <= right，带等号：left==right 时还剩最后一个元素要填 result[0]
+#   - 填进去要 **2（12-11 默写时漏过这一步）
+class Solution(object):
+    def sortedSquares(self, nums):
+        size = len(nums)          # size 只管长度
+        k = size - 1              # k 只管"当前要填的下标"
+        result = [0] * size
+        left, right = 0, size - 1
+        while left <= right:      # 带等号：left==right 时还剩最后一个要填 result[0]
+            if abs(nums[left]) >= abs(nums[right]):   # 比的是数值，不是下标
+                result[k] = nums[left] ** 2
+                left += 1
+            else:
+                result[k] = nums[right] ** 2
+                right -= 1
+            k -= 1
+        return result

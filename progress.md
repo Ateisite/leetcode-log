@@ -98,6 +98,17 @@
 
 ---
 
+## 2026-12-13
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 203 | Remove Linked List Elements | Easy | Linked List | 15 min | ✅ |
+
+> 复习 2/2：#59 螺旋矩阵II ✅、#977 有序数组的平方 ✅（两题都由 Claude 代默写并本地验证）
+> 链表专题第一题；dummy 虚拟头节点，和 10-22 做的 #206 反转链表同一个技巧
+
+---
+
 ## 2026-12-12
 
 | # | Title | Difficulty | Topics | Time | Status |
