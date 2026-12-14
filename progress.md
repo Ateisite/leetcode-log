@@ -98,6 +98,18 @@
 
 ---
 
+## 2026-12-14
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 707 | Design Linked List | Medium | Linked List, Design | 60 min | ✅ |
+
+> 复习 2/2：#538 BST累加树 ✅（+15天一次过）、#209 长度最小的子数组 ✅（两处订正后过）
+> 链表专题第二题；5 个方法里 get 最容易错——dummy 在下标 -1，走 index 步停在**前驱**上，取值得多走一步
+> 三轮才写对：局部变量 size / `for _ in index` / 越界漏等号 / 四个方法漏维护 size
+
+---
+
 ## 2026-12-13
 
 | # | Title | Difficulty | Topics | Time | Status |

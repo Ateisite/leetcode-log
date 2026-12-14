@@ -1939,3 +1939,60 @@ class Solution(object):
                 right -= 1
             k -= 1
         return result
+
+# === 第90题：把二叉搜索树转换为累加树（#538） ===
+# 【12-14 · +15天复习】写在这，不要改第65/68题；参考解在 solutions/0069ConvertBSTToGreaterTree.py
+# 题目：给 BST 的每个节点加上"比它大或等于的所有节点值之和"
+# 示例：root=[4,1,6,0,2,5,7,null,null,null,3,null,null,null,8] → [30,36,21,36,35,26,15,null,null,null,33,null,null,null,8]
+#      （简化看：root=[1,0,2] → [3,3,2]）
+# 易错点：
+#   - 关键在遍历顺序：**反中序**（右 → 根 → 左），这样是从大到小走
+#   - 用一个累加变量 total，边走边加：total += root.val，然后 root.val = total
+#   - total 要能被递归里的每一层改到 → 在最外层方法里定义，递归用 nonlocal total
+#     （或者把 total 作为参数传进去）
+#   - 递归返回的是**子树**，要接回去：root.right = self.xxx(root.right)；root.left = self.xxx(root.left)
+#   - 最后 return root
+#   - 别用 root.index(...) —— TreeNode 没有 index 方法
+class Solution(object):
+    def convertBST(self, root):
+        total = 0
+        def dfs(root):
+            nonlocal total
+            if not root:
+                return 
+            dfs(root.right)
+            total += root.val
+            root.val = total
+            dfs(root.left)
+        dfs(root)
+        return root
+
+
+
+# === 第91题：长度最小的子数组（#209） ===
+# 【12-14 · +3天复习】写在这；参考解在 solutions/0081MinimumSizeSubarraySum.py
+# 题目：全是正整数的数组 nums 和正整数 target，找出和 >= target 的**最短连续子数组**长度；没有就返回 0
+# 示例：target=7, nums=[2,3,1,2,4,3] → 2（子数组 [4,3]）
+#      target=11, nums=[1,1,1,1,1,1,1,1] → 0
+# 易错点：
+#   - 滑动窗口：right 每轮往右扩一格 sum += nums[right]（外层 for 驱动）
+#   - 内层用 **while**（不是 if）：sum 合格就一直缩，缩到不合格为止
+#     （[1,1,1,1,10] target=10 那个例子，只缩一次会漏掉更短的答案）
+#   - while 条件是 sum **>=** target，等于也合格；写成 > 会漏掉"刚好等于"的窗口
+#   - min_len 要用 min(min_len, right - left + 1) 取小，**不能直接覆盖**
+#     （后面遇到的窗口可能比前面的长，一覆盖就把更短的答案冲掉了）
+#   - min_len 初值 float('inf')；最后 return 0 if min_len == float('inf') else min_len
+#   - 别把变量叫 sum（会盖住 Python 内置的 sum 函数），用 total / cur 更稳
+class Solution(object):
+    def minSubArrayLen(self, target, nums):
+        total = 0
+        left = 0
+        min_size = float('inf')
+        for right in range(len(nums)):
+            total += nums[right]
+            while total >= target:
+                
+                min_size = min(min_size, right - left +1)
+                total -= nums[left]
+                left += 1
+        return 0 if min_size == float('inf') else min_size
