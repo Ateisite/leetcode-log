@@ -1996,3 +1996,46 @@ class Solution(object):
                 total -= nums[left]
                 left += 1
         return 0 if min_size == float('inf') else min_size
+
+
+# === 第92题：二分查找（#704） ===
+# 【12-15 · +7天复习】写在这，不要改前面写过的题；参考解在 solutions/0078BinarySearch.py
+# 题目：升序且无重复的数组 nums，target 存在返回下标，不存在返回 -1
+# 示例：nums=[-1,0,3,5,9,12], target=9 → 4；target=2 → -1
+# 易错点：
+#   - 左闭右闭：left, right = 0, len(nums)-1；循环条件 while left <= right（带等号）
+#   - mid **必须在循环里每轮重算**：mid = (left + right) // 2（写在循环外会死循环，12-08 犯过）
+#   - 三种情况：相等 return mid；nums[mid] < target → left = mid + 1；否则 right = mid - 1
+#   - 循环结束还没找到 → 末尾 return -1（漏了会返回 None）
+#   - 空数组不用单独判：left=0, right=-1，循环条件不成立，直接落到 return -1
+class Solution(object):
+    def search(self, nums, target):
+        left, right = 0, len(nums) - 1
+        while left <= right:
+            mid = (left + right) // 2
+            if nums[mid] == target:
+                return mid
+            elif nums[mid] < target:
+                left = mid + 1
+            else:
+                right = mid - 1
+        return -1
+
+
+
+# === 第93题：反转字符串（#344） ===
+# 【12-15 · +7天复习】写在这，不要改前面写过的题；参考解在 solutions/0077ReverseString.py
+# 题目：把字符数组 s **原地**反转，不返回新数组（方法没有返回值）
+# 示例：["h","e","l","l","o"] → ["o","l","l","e","h"]
+# 易错点：
+#   - 参数是 s 不是 nums（12-08 把参数名写错过）
+#   - 双指针从两头往中间走：s[left], s[right] = s[right], s[left]
+#   - 交换完 left += 1、right -= 1；循环条件 while left < right（相等时不用换）
+#   - 原地改，**不要 return**（题目要求原地修改，return 新列表没用）
+class Solution(object):
+    def reverseString(self, s):
+        left, right = 0, len(s) - 1
+        while left < right:
+            s[left], s[right] = s[right], s[left]
+            left += 1
+            right -= 1

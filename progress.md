@@ -98,6 +98,17 @@
 
 ---
 
+## 2026-12-15
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 24 | Swap Nodes in Pairs | Medium | Linked List, Two Pointers | 25 min | ✅ |
+
+> 复习 2/2：#704 二分查找 ✅（+7天一次过）、#344 反转字符串 ✅（+7天一次过）
+> 链表专题第三题；两轮改对——dummy 写成 dummy=head（成环）/ while 少一层 and / 漏 first.next=second.next
+
+---
+
 ## 2026-12-14
 
 | # | Title | Difficulty | Topics | Time | Status |
