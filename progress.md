@@ -98,6 +98,18 @@
 
 ---
 
+## 2026-12-16
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 19 | Remove Nth Node From End of List | Medium | Linked List, Two Pointers | 30 min | ✅ |
+
+> 复习 2/2：#349 数组交集 ✅（+15天一次过，4/4 完结）、#27 移除元素 ✅（+7天一次过）
+> 链表专题第四题：dummy + 快慢指针固定距离——fast 先走 n 步再 `while fast.next` 同步走（等价于 n+1 步 + `while fast`）
+> 卡点复现：dummy=head 覆盖 / `slow, fast = dummy` 拆包 / `for _ in n` / range(n) 配 while fast 少一格
+
+---
+
 ## 2026-12-15
 
 | # | Title | Difficulty | Topics | Time | Status |

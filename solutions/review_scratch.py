@@ -2039,3 +2039,39 @@ class Solution(object):
             s[left], s[right] = s[right], s[left]
             left += 1
             right -= 1
+
+
+# === 第94题：两个数组的交集（#349） ===
+# 【12-16 · +15天复习】写在这，不要改前面写过的题；参考解在 solutions/0071IntersectionOfTwoArrays.py
+# 题目：给两个整数数组 nums1、nums2，返回它们的交集（**去重**，顺序任意）
+# 示例：nums1=[1,2,2,1], nums2=[2,2] → [2]
+#      nums1=[4,9,5], nums2=[9,4,9,8,4] → [9,4]（顺序无所谓）
+# 易错点：
+#   - 先各自转 set 去重：set(nums1)、set(nums2)；**列表不能直接求交集**
+#   - 交集用 &：set(nums1) & set(nums2)（差集 -、并集 |）
+#   - 返回要转回 **list**：list(set(nums1) & set(nums2))
+#   - 别用两层 for 硬找（会重复、还慢）；也不用担心顺序，题目说任意
+class Solution(object):
+    def intersection(self, nums1, nums2):
+        return list(set(nums1) & set(nums2))
+
+# === 第95题：移除元素（#27） ===
+# 【12-16 · +7天复习】写在这，不要改前面写过的题；参考解在 solutions/0079RemoveElement.py
+# 题目：原地删除 nums 里所有等于 val 的元素，返回剩下元素的个数 k（nums 前 k 个要是剩下的元素，顺序可改）
+# 示例：nums=[3,2,2,3], val=3 → k=2（nums 前 2 个是 [2,2]）
+#      nums=[0,1,2,2,1,3,4,2], val=2 → k=5（前 5 个是 [0,1,1,3,4] 的任意顺序）
+# 易错点：
+#   - 快慢指针：slow 记录"下一个要写的位置"（从 0 开始），fast 扫描全部元素
+#   - fast 必须用 **range(len(nums))** 全遍历，别写成 range(len(nums)-1)（会漏最后一个，12-09 犯过）
+#   - 只有 **nums[fast] != val** 时才写：nums[slow] = nums[fast]; slow += 1
+#   - 最后 **return slow**（返回的是个数，不是数组、也不是下标）
+#   - 不要用 for x in nums 然后 nums.remove（会漏元素）；也不用新建数组，题目要求原地
+class Solution(object):
+    def removeElement(self, nums, val):
+        slow = 0
+        for fast in range(len(nums)):
+            if nums[fast] != val:
+                nums[slow] = nums[fast]
+                slow += 1
+        return slow
+
