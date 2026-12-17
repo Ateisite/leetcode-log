@@ -98,6 +98,18 @@
 
 ---
 
+## 2026-12-17
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 面试题02.07 | Intersection of Two Linked Lists | Easy | Linked List, Two Pointers | 30 min | ✅ |
+
+> 复习 2/2：#977 有序数组的平方 ✅（+7天，`res.reverse` 漏括号一次改对）、#707 设计链表 ✅（+3天，两处订正后过）
+> 链表专题第五题：自己先写「长度对齐」版（25 行），后改用「互补双指针」6 行版（a 走完 A 跳 headB，b 走完 B 跳 headA）
+> 卡点：`while cur_A:` 里漏了两个指针一起前进（无交点会死循环）
+
+---
+
 ## 2026-12-16
 
 | # | Title | Difficulty | Topics | Time | Status |

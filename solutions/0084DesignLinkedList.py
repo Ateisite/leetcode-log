@@ -80,63 +80,57 @@ class MyLinkedList(object):
     def __init__(self):
         self.dummy = ListNode()
         self.size = 0
+
+    # 取第 index 个节点的值；下标无效返回 -1
     def get(self, index):
-        """
-        :type index: int
-        :rtype: int
-        """
-        current = self.dummy
         if index < 0 or index >= self.size:
             return -1
-        for _ in range(index + 1):
-            current = current.next
-        return current.val
-    def addAtHead(self, val):
-        """
-        :type val: int
-        :rtype: None
-        """
-        
-        new = ListNode(val)
-        new.next = self.dummy.next
-        self.dummy.next = new
-        self.size += 1
-    def addAtTail(self, val):
-        """
-        :type val: int
-        :rtype: None
-        """
+
         current = self.dummy
-        new = ListNode(val)
+        for _ in range(index + 1):          # 取第 index 个 → 走 index + 1 步
+            current = current.next
+
+        return current.val
+
+    # 头插
+    def addAtHead(self, val):
+        new_node = ListNode(val)
+        new_node.next = self.dummy.next
+        self.dummy.next = new_node
+        self.size += 1
+
+    # 尾插
+    def addAtTail(self, val):
+        current = self.dummy
         while current.next:
             current = current.next
-        current.next = new
-        self.size += 1    
 
-    def addAtIndex(self, index, val):
-        """
-        :type index: int
-        :type val: int
-        :rtype: None
-        """
-        if index < 0 or index > self.size:
-            return 
-        current = self.dummy
-        new = ListNode(val)
-        for _ in range(index):
-            current = current.next
-        new.next = current.next
-        current.next = new
+        new_node = ListNode(val)
+        current.next = new_node
         self.size += 1
-    def deleteAtIndex(self, index):
-        """
-        :type index: int
-        :rtype: None
-        """
-        if index < 0 or index >= self.size:
-            return 
+
+    # 插到第 index 个节点之前；index == size 等价于尾插，index > size 什么都不做
+    def addAtIndex(self, index, val):
+        if index < 0 or index > self.size:
+            return
+
         current = self.dummy
-        for _ in range(index):
+        for _ in range(index):              # 找前驱 → 走 index 步
             current = current.next
+
+        new_node = ListNode(val)
+        new_node.next = current.next        # 先接后断
+        current.next = new_node
+        self.size += 1
+
+    # 删第 index 个节点；下标无效什么都不做
+    def deleteAtIndex(self, index):
+        if index < 0 or index >= self.size:
+            return
+
+        current = self.dummy
+        for _ in range(index):              # 找前驱 → 走 index 步
+            current = current.next
+
         current.next = current.next.next
         self.size -= 1

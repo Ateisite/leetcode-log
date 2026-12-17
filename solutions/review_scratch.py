@@ -2075,3 +2075,101 @@ class Solution(object):
                 slow += 1
         return slow
 
+# === 第96题：有序数组的平方（#977） ===
+# 【12-17 · +7天复习】写在这，不要改前面写过的题；参考解在 solutions/0080SquaresOfASortedArray.py
+# 题目：nums 按非递减排列（含负数），返回每个数平方后组成的新数组，要求也非递减
+# 示例：[-4,-1,0,3,10] → [0,1,9,16,100]
+#       [-7,-3,2,3,11] → [4,9,9,49,121]
+# 易错点：
+#   - 平方后最大的值一定在**两头**（绝对值最大），双指针从两头夹、从后往前填
+#   - 比较的是 abs(nums[left]) 和 abs(nums[right])，别拿下标 left/right 去比
+#   - 填进去要 **2（平方），别漏
+#   - 两个量分开：result 长度 = len(nums)，k（下标）从 len(nums)-1 开始递减
+#   - 循环条件 while left <= right（带等号，最后一个元素要填到 result[0]）
+#   - 返回 result 新数组，不原地改 nums
+class Solution(object):
+    def sortedSquares(self, nums):
+        k = len(nums) - 1
+        left, right = 0, k
+        res = []
+        while left <= right:
+            if abs(nums[left]) >= abs(nums[right]):
+                res.append(nums[left] ** 2)
+                left += 1
+            else:
+                res.append(nums[right] ** 2)
+                right -= 1
+        res.reverse()
+        return res
+
+
+# === 第97题：设计链表（#707） ===
+# 【12-17 · +3天复习】写在这，不要改前面写过的题；参考解在 solutions/0084DesignLinkedList.py
+# 提示：ListNode 本文件前面已经定义过，直接用
+# 题目：实现 MyLinkedList（下标从 0 开始），5 个操作：
+#   get(index)              第 index 个节点的值；下标无效返回 -1
+#   addAtHead(val)          头插
+#   addAtTail(val)          尾插
+#   addAtIndex(index, val)  插到第 index 个节点之前；index == size 相当于尾插；index > size 什么都不做
+#   deleteAtIndex(index)    删第 index 个节点；下标无效什么都不做
+# 示例：addAtHead(1) → addAtTail(3) → addAtIndex(1,2) → get(1)=2 → deleteAtIndex(1) → get(1)=3
+# 易错点：
+#   - __init__ 里 self.dummy = ListNode()、self.size = 0（都要 self.，不然是局部变量）
+#   - 从 dummy 出发走 index 步停在**前驱**；get 要拿第 index 个 → 走 index+1 步
+#   - 越界：get / deleteAtIndex 用 index < 0 or index >= self.size；addAtIndex 用 index > self.size（== size 合法）
+#   - 插入先接后断：new.next = cur.next; cur.next = new
+#   - 每个方法结束 size 要 +1 / -1
+#   - for _ in range(index)（别写 for _ in index）
+class MyLinkedList(object):
+
+    def __init__(self):
+        self.dummy = ListNode()
+        self.size = 0
+
+    def get(self, index):
+        if index < 0 or index >= self.size:
+            return -1
+        current = self.dummy
+        for _ in range(index + 1):
+            current = current.next
+        return current.val
+
+    def addAtHead(self, val):
+        node = ListNode(val)
+        current = self.dummy
+        node.next = current.next
+        current.next = node
+        self.size += 1
+
+    def addAtTail(self, val):
+        node = ListNode(val)
+        current = self.dummy
+        while current.next:
+            current = current.next
+        current.next = node
+        self.size += 1
+
+    def addAtIndex(self, index, val):
+        if index < 0 or index > self.size:
+            return 
+        node = ListNode(val)
+        current = self.dummy
+        for _ in range(index):
+            current = current.next
+        node.next = current.next
+        current.next = node
+
+        self.size += 1
+
+
+    def deleteAtIndex(self, index):
+        if index < 0 or index >= self.size:
+            return 
+        current = self.dummy
+
+        for _ in range(index):
+            current = current.next
+        current.next = current.next.next
+
+        self.size -= 1
+
