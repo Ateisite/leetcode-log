@@ -98,6 +98,18 @@
 
 ---
 
+## 2026-12-18
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 142 | Linked List Cycle II | Medium | Linked List, Two Pointers | 35 min | ✅ |
+
+> 复习 2/2：#209 长度最小的子数组 ✅（+7天，删多余 `right += 1` 后过）、#24 两两交换链表中的节点 ✅（+3天，循环条件/节点抓取订正后过）
+> 链表专题第六题（链表 7/7 🎉 通关）：先判环（快2慢1，`while fast and fast.next`，`fast == slow` 即有环）→ 再找入口（ptr 回 head、slow 留相遇点，同速 1 步，再遇即入口）
+> 卡点：初始完全没思路；拆成两步讲后写出。`a = (n-1)L + c`：a 与 c 差整圈，所以同速走 a 步同时在入口相遇
+
+---
+
 ## 2026-12-17
 
 | # | Title | Difficulty | Topics | Time | Status |

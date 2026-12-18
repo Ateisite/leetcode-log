@@ -2173,3 +2173,55 @@ class MyLinkedList(object):
 
         self.size -= 1
 
+
+# === 第98题：长度最小的子数组（#209） ===
+# 【12-18 · +7天复习】写在这，不要改前面写过的题；参考解在 solutions/0081MinimumSizeSubarraySum.py
+# 题目：正整数数组 nums 和 target，找出和 >= target 的**长度最小**的连续子数组，返回它的长度；不存在返回 0
+# 示例：[2,3,1,2,4,3], target=7 → 2（子数组 [4,3]）
+#       [1,4,4], target=4 → 1
+#       [1,1,1,1,1,1,1,1], target=11 → 0
+# 易错点：
+#   - 滑动窗口：right 一路向右扩，total += nums[right]
+#   - 只有 total >= target（带等号）才进 while 收缩：先记 min_size，再 total -= nums[left]、left += 1
+#   - 记长度用 min()：min_size = min(min_size, right - left + 1)
+#   - for right in range(len(nums)) —— 写成 for right in nums 会拿"值"当下标 → 越界
+#   - 初始 min_size = float('inf')；return 0 if min_size == float('inf') else min_size（别直接返回 inf）
+class Solution(object):
+    def minSubArrayLen(self, target, nums):
+        left,total = 0, 0
+        min_size = float('inf')
+        for right in range(len(nums)):
+            total += nums[right]            
+            while total >= target:
+                min_size = min(min_size, right - left + 1)
+                total -= nums[left]
+                left += 1
+            
+        return 0 if min_size == float('inf') else min_size
+
+
+# === 第99题：两两交换链表中的节点（#24） ===
+# 【12-18 · +3天复习】写在这，不要改前面写过的题；参考解在 solutions/0085SwapNodesInPairs.py
+# 提示：ListNode 本文件前面已经定义过，直接用
+# 题目：把链表中相邻的两个节点两两交换，返回交换后的头节点；不能改节点 val，只能改 next 指针
+# 示例：[1,2,3,4] → [2,1,4,3]；[1,2,3] → [2,1,3]；[] → []；[1] → [1]
+# 易错点：
+#   - dummy 必须 ListNode() 新建 + dummy.next = head（写成 dummy = head 会成环）
+#   - while current.next and current.next.next（两层都要查）
+#   - 三句顺序不能反：current.next = second → first.next = second.next → second.next = first
+#   - current = first（这一对的尾巴，即下一对的前驱）
+class Solution(object):
+    def swapPairs(self, head):
+        dummy = ListNode()
+        dummy.next = head
+        current = dummy
+        
+        while current.next and current.next.next:
+            first = current.next
+            second = current.next.next
+            current.next = second
+            first.next = second.next
+            second.next = first
+            current = first
+        return dummy.next
+
