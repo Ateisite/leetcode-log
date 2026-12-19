@@ -2225,3 +2225,50 @@ class Solution(object):
             current = first
         return dummy.next
 
+
+# === 第100题：四数相加 II（#454） ===
+# 【12-19 · +15天复习】写在这，不要改前面写过的题；参考解在 solutions/0073FourSumII.py
+# 题目：给定四个整数数组 A、B、C、D，统计有多少个元组 (i, j, k, l) 使 A[i] + B[j] + C[k] + D[l] == 0
+# 示例：A=[1,2], B=[-2,-1], C=[-1,2], D=[0,2] → 2（(0,0,0,1) 和 (1,1,0,1)）
+# 易错点：
+#   - 暴力四重循环 O(n^4) 超时；两两分组，降到 O(n^2)
+#   - 先遍历 A+B 的所有和，存进字典（和 -> 出现次数），计数用 count.get(s, 0) + 1
+#   - 再遍历 C+D 的和，查「-(c+d)」在不在表里
+#   - 累加的是出现次数 count[need]，不是 +1（同一和可能出现多次）
+class Solution(object):
+    def fourSumCount(self, A, B, C, D):
+        count = {}
+        for a in A:
+            for b in B:
+                s = a + b
+                count[s] = count.get(s, 0) + 1
+        res = 0
+        for c in C:
+            for d in D:
+                target = - (c + d)
+                if target in count:
+                    res += count[target]
+        return res
+
+
+# === 第101题：赎金信（#383） ===
+# 【12-19 · +15天复习】写在这，不要改前面写过的题；参考解在 solutions/0074RansomNote.py
+# 题目：给定 ransomNote 和 magazine 两个字符串，判断 ransomNote 能不能由 magazine 里的字符组成（每个字符只能用一次）
+# 示例：ransomNote="aa", magazine="aab" → True；ransomNote="aa", magazine="ab" → False
+# 易错点：
+#   - 先统计 magazine 每个字符的库存（字典计数，counts.get(c, 0) + 1）
+#   - 再遍历 ransomNote，每用一个字符就 counts[c] = counts.get(c, 0) - 1
+#   - 减到 < 0 → 库存不够 → return False
+#   - 全部够用 → 最后 return True（别漏这行）
+class Solution(object):
+    def canConstruct(self, ransomNote, magazine):
+        count = {}
+        for c in magazine:
+            count[c] = count.get(c, 0) + 1
+        for c in ransomNote:
+            count[c] = count.get(c, 0) - 1
+            if count[c] < 0:
+                return False
+        return True
+
+

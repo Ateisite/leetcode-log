@@ -98,6 +98,19 @@
 
 ---
 
+## 2026-12-19
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 541 | Reverse String II | Easy | String | 20 min | ✅ |
+
+> 复习 2/2：#454 四数相加II ✅（+15天，`target = -(c+d)` 订正后过）、#383 赎金信 ✅（+15天一次过）
+> 字符串专题第二题：`range(0, len(s), 2*k)` 分段 → `s[i:i+k][::-1]` + `s[i+k:i+2*k]` → `part.append` + `''.join`
+> 卡点：初稿 `str` 覆盖内置 / 切片逗号且 2k 漏 `*` / `res =` 每轮覆盖前段 → 三处改对后 AC
+> 笔记：list 收集 + join 对比 `res +=`（字符串不可变，+= 每轮重抄整串，最坏 O(n²)）
+
+---
+
 ## 2026-12-18
 
 | # | Title | Difficulty | Topics | Time | Status |
