@@ -2272,3 +2272,51 @@ class Solution(object):
         return True
 
 
+# === 第102题：反转字符串 II（#541） ===
+# 【12-20 · +1天复习】写在这，不要改前面写过的题；参考解在 solutions/0089ReverseStringII.py
+# 题目：每 2k 个字符为一段，反转每段前 k 个；剩余不足 k 个全反转；剩余在 k~2k 之间只反转前 k 个
+# 示例：s="abcdefg", k=2 → "bacdfeg"；s="abcd", k=2 → "bacd"
+# 易错点：
+#   - 步长是 2k：range(0, len(s), 2*k)，不是 k
+#   - 前 k 个切片反转 s[i:i+k][::-1]；后段 s[i+k:i+2*k] 原样拼回
+#   - 切片越界自动截断 → 剩余不足 k / 剩 k~2k 不用单独 if
+#   - 用 part.append + ''.join，不要 res +=（字符串不可变，+= 每轮重抄整串，最坏 O(n²)）
+class Solution(object):
+    def reverseStr(self, s, k):
+        """
+        :type s: str
+        :type k: int
+        :rtype: str
+        """
+        part = []
+        for i in range(0, len(s), 2 * k):
+            part.append(s[i:i + k][::-1] + s[i + k:i + 2 * k])
+        return ''.join(part)
+
+
+# === 第103题：移除链表元素（#203） ===
+# 【12-20 · +7天复习】写在这，不要改前面写过的题；参考解在 solutions/0083RemoveLinkedListElements.py
+# 题目：删除链表中所有 Node.val == val 的节点，返回新的头节点
+# 示例：head=[1,2,6,3,4,5,6], val=6 → [1,2,3,4,5]；head=[7,7,7,7], val=7 → []
+# 易错点：
+#   - 头节点也可能被删 → dummy = ListNode(); dummy.next = head，最后 return dummy.next
+#   - 判断 cur.next.val：该删就 cur.next = cur.next.next，cur 原地不动；不删才 cur = cur.next
+#   - 循环条件 while cur.next（不是 while cur）
+class Solution(object):
+    def removeElements(self, head, val):
+        """
+        :type head: ListNode
+        :type val: int
+        :rtype: ListNode
+        """
+        dummy = ListNode()
+        dummy.next = head
+        cur = dummy
+        while cur.next:
+            if cur.next.val == val:
+                cur.next = cur.next.next
+            else:
+                cur = cur.next
+        return dummy.next
+
+

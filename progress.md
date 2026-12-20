@@ -98,6 +98,19 @@
 
 ---
 
+## 2026-12-20
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 剑指Offer05 | Replace Spaces | Easy | String | 15 min | ✅ |
+
+> 12-21 补做，commit 日期回填到 12-20
+> 复习 2/2：#541 反转字符串 II ✅（+1天一次过）、#203 移除链表元素 ✅（+7天一次过，dummy + 删时 cur 原地不动）
+> 字符串专题第三题：列表收集（空格 → "%20"，其余照抄）+ `''.join`；同 #541 的 list + join 写法
+> 卡点：无；要点是字符串不可变，不能 s[i] 赋值
+
+---
+
 ## 2026-12-19
 
 | # | Title | Difficulty | Topics | Time | Status |
