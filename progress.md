@@ -6,7 +6,7 @@
 
 | Total | Easy | Medium | Hard |
 |-------|------|--------|------|
-| 76    | 50   | 26     | 0    |
+| 77    | 50   | 27     | 0    |
 
 ---
 
@@ -95,6 +95,19 @@
 | # | Title | Difficulty | Topics | Time | Status |
 |---|-------|------------|--------|------|--------|
 | 117 | Populating Next Right Pointers in Each Node II | Medium | Binary Tree, BFS | 5 min | ✅ |
+
+---
+
+## 2026-12-21
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 151 | Reverse Words in a String | Medium | String, Two Pointers | 15 min | ✅ |
+
+> 复习 2/2：#142 环形链表 II ✅（+3天，判环 + 找入口两步一次过）、剑指Offer05 替换空格 ✅（+1天，list 收集 + join 一次过）—— 两题由 Claude 代默写并本地验证
+> 字符串专题第四题：`s.split()` → `[::-1]` → `' '.join`；split() 不带参数自动去掉首尾空格并合并连续空格
+> 关键：`split(" ")` 会保留空串要避开；join 的引号里是一个空格 `' '`
+> 卡点：无（代写；进阶原地三步法口述过：整串反转 → 每词反转 → 清多余空格）
 
 ---
 

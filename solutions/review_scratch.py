@@ -2320,3 +2320,54 @@ class Solution(object):
         return dummy.next
 
 
+# === 第104题：环形链表 II（#142） ===
+# 【12-21 · +3天复习】写在这，不要改前面写过的题；参考解在 solutions/0088LinkedListCycleII.py
+# 题目：返回链表开始入环的第一个节点；无环返回 None（不是判断有没有环的 True/False）
+# 示例：head=[3,2,0,-4], pos=1 → 值为 2 的节点；head=[1], pos=-1 → None
+# 易错点：
+#   - 分两步：① 判环（快 2 慢 1）② 找入口（ptr 回 head，slow 留相遇点，同速 1 步）
+#   - 判环循环条件两层：while fast and fast.next（漏一层会报 next 错）
+#   - 相遇点 != 入口；返回值是节点对象，return ptr / return None，不是下标也不是 .val
+#   - 无环的 return None 放在 while 外面
+class Solution(object):
+    def detectCycle(self, head):
+        """
+        :type head: ListNode
+        :rtype: ListNode
+        """
+        slow = fast = head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            if fast == slow:
+                ptr = head
+                while ptr != slow:
+                    ptr = ptr.next
+                    slow = slow.next
+                return ptr
+        return None
+
+
+# === 第105题：替换空格（剑指Offer05） ===
+# 【12-21 · +1天复习】写在这，不要改前面写过的题；参考解在 solutions/0090ReplaceSpaces.py
+# 题目：把字符串 s 中的每个空格替换成 "%20"
+# 示例：s="We are happy." → "We%20are%20happy."
+# 易错点：
+#   - 字符串不可变，不能 s[i] = ...；用列表收集片段 + ''.join
+#   - 一个空格换成 3 个字符 "%20"
+#   - for ch in s 直接拿字符；最后 return 拼接结果
+class Solution(object):
+    def replaceSpace(self, s):
+        """
+        :type s: str
+        :rtype: str
+        """
+        res = []
+        for ch in s:
+            if ch == ' ':
+                res.append('%20')
+            else:
+                res.append(ch)
+        return ''.join(res)
+
+
