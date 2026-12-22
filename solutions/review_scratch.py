@@ -2387,7 +2387,10 @@ class Solution(object):
         :type k: int
         :rtype: str
         """
-        pass
+        res = []
+        for i in range(0, len(s), 2*k):
+            res.append(s[i:i + k][::-1] + s[i + k:i + 2*k])
+        return ''.join(res)
 
 
 # === 第107题：翻转字符串里的单词（#151） ===
@@ -2404,6 +2407,6 @@ class Solution(object):
         :type s: str
         :rtype: str
         """
-        pass
+        return ' '.join(s.split()[::-1])
 
 
