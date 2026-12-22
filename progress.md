@@ -103,6 +103,7 @@
 | # | Title | Difficulty | Topics | Time | Status |
 |---|-------|------------|--------|------|--------|
 | LCR 122 | Path Encryption（原 剑指Offer05 替换空格） | Easy | String | 10 min | ✅ |
+| 151 | Reverse Words in a String | Medium | String, Two Pointers | 10 min | ✅ |
 
 > 力扣页已改名 LCR 122，题干改为 "." → " "，方法改 `pathEncryption(self, path)`
 > 写法同：res 列表收集 + `''.join`；`if st == "."` 配 `else`
@@ -117,7 +118,7 @@
 > 复习 2/2：#142 环形链表 II ✅（+3天，判环 + 找入口两步一次过，Claude 代默写并本地验证）、剑指Offer05 替换空格 ✅（+1天，list 收集 + join 一次过）
 > 字符串专题第四题：`s.split()` → `[::-1]` → `' '.join`；split() 不带参数自动去掉首尾空格并合并连续空格
 > 关键：`split(" ")` 会保留空串要避开；join 的引号里是一个空格 `' '`
-> 卡点：无（代写；进阶原地三步法口述过：整串反转 → 每词反转 → 清多余空格）
+> 卡点：无（进阶原地三步法口述过：整串反转 → 每词反转 → 清多余空格）
 
 ---
 
