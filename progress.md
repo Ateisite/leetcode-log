@@ -6,7 +6,7 @@
 
 | Total | Easy | Medium | Hard |
 |-------|------|--------|------|
-| 77    | 50   | 27     | 0    |
+| 78    | 51   | 27     | 0    |
 
 ---
 
@@ -104,10 +104,13 @@
 |---|-------|------------|--------|------|--------|
 | LCR 122 | Path Encryption（原 剑指Offer05 替换空格） | Easy | String | 10 min | ✅ |
 | 151 | Reverse Words in a String | Medium | String, Two Pointers | 10 min | ✅ |
+| LCR 182 | Dynamic Password（原 剑指Offer58-II 左旋转字符串） | Easy | String | 10 min | ✅ |
 
 > 力扣页已改名 LCR 122，题干改为 "." → " "，方法改 `pathEncryption(self, path)`
 > 写法同：res 列表收集 + `''.join`；`if st == "."` 配 `else`
 > 卡点：初稿缺 `else`（多拼原字符）→ 补上后 AC
+> LCR 182（原 剑指Offer58-II 左旋转字符串）：`password[target:] + password[:target]`；切片左右边界可省略；`+` 对 str 是拼接（新建字符串 O(n)）
+> 卡点：无，一次 AC；进阶原地：整体反转 → 前 target 与剩余各自反转
 
 ## 2026-12-21
 

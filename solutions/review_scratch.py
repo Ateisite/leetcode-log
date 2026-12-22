@@ -2371,3 +2371,39 @@ class Solution(object):
         return ''.join(res)
 
 
+# === 第106题：反转字符串 II（#541） ===
+# 【12-22 · +3天复习】写在这，不要改前面写过的题；参考解在 solutions/0089ReverseStringII.py
+# 题目：每 2k 个字符为一段，反转每段前 k 个；剩余不足 k 个全反转；剩余在 k~2k 之间只反转前 k 个
+# 示例：s="abcdefg", k=2 → "bacdfeg"；s="abcd", k=2 → "bacd"
+# 易错点：
+#   - 步长是 2k：range(0, len(s), 2 * k)，不是 k
+#   - 前 k 个切片反转 s[i:i+k][::-1]；后段 s[i+k:i+2*k] 原样拼回
+#   - 切片越界自动截断 → 剩余不足 k / k~2k 不用 if
+#   - 用 part.append + ''.join，不要 res +=（+= 最坏 O(n²)）
+class Solution(object):
+    def reverseStr(self, s, k):
+        """
+        :type s: str
+        :type k: int
+        :rtype: str
+        """
+        pass
+
+
+# === 第107题：翻转字符串里的单词（#151） ===
+# 【12-22 · +1天复习】写在这，不要改前面写过的题；参考解在 solutions/0091ReverseWordsInAString.py
+# 题目：反转字符串中单词的顺序；单词之间只留一个空格，去掉首尾空格
+# 示例：s="the sky is blue" → "blue is sky the"；s="  hello world  " → "world hello"；s="a good   example" → "example good a"
+# 易错点：
+#   - s.split() 不带参数：自动按连续空格切分并去掉首尾空格（split(" ") 会留空串）
+#   - 反转顺序：words[::-1]
+#   - 拼回：' '.join(...)，引号里是一个空格，不是 ''
+class Solution(object):
+    def reverseWords(self, s):
+        """
+        :type s: str
+        :rtype: str
+        """
+        pass
+
+
