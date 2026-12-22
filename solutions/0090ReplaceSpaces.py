@@ -36,12 +36,10 @@ Complexity:
   Space: O(n)　res 列表与结果新字符串
 
 Submission Log:
-  2026-12-22 自己重做（12-20 版由 Claude 代写；本次未参照旧版独立完成，力扣 AC）
-  - 初稿缺 else：`if st == " ": res.append("%20")` 后 `res.append(st)` 每轮都执行，
-    空格字符会多拼一份（本地 "We are happy." → "We%20 are%20 happy."）
-  - 改法：第二句收进 `else:`
-  - 力扣页面已改为 LCR 122 路径加密（"." → " "），方法同步改 pathEncryption(self, path)，
-    本地 6 组用例（含 "a.aef.qerf.bb"、""、"..."、"a."、".a"）全过后 AC
+  2026-12-22 AC（LCR 122 路径加密；原 剑指Offer05 替换空格同页改版）
+  - 写法：res 列表收集 + `''.join`；`if st == "."` 配 `else: res.append(st)`
+  - 卡点：初稿缺 `else`，命中后还会再拼原字符（多空格）→ 补上后通过
+  - 接口：方法改 pathEncryption(self, path)，本地 6 组用例全过
 """
 
 
