@@ -98,6 +98,17 @@
 
 ---
 
+## 2026-12-22
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| LCR 122 | Path Encryption（原 剑指Offer05 替换空格） | Easy | String | 10 min | ✅ |
+
+> 本人独立重做（12-20 / 12-21 两版为 Claude 代写，本次不看旧版）
+> 力扣页已改名 LCR 122，题干改为 "." → " "，方法改 `pathEncryption(self, path)`
+> 写法同：res 列表收集 + `''.join`；`if st == "."` 配 `else`
+> 卡点：初稿缺 `else`（多拼原字符）→ 补上后 AC
+
 ## 2026-12-21
 
 | # | Title | Difficulty | Topics | Time | Status |
