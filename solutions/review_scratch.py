@@ -2410,3 +2410,47 @@ class Solution(object):
         return ' '.join(s.split()[::-1])
 
 
+# === 第108题：路径加密（LCR 122，原剑指Offer05 替换空格） ===
+# 【12-23 · +3天复习】写在这，不要改前面写过的题；参考解在 solutions/0090ReplaceSpaces.py
+# 题目：把路径 path 里的每个 "." 替换成空格 " "，其余字符原样
+# 示例：path="a.aef.qerf.bb" → "a aef qerf bb"；path="" → ""
+# 易错点：
+#   - 字符串不可变，不能 s[i] = ...
+#   - for ch in path 收集到 list：命中 "." → append(" ")，其余走 else 原样 append
+#   - else 别漏，否则命中替换后还会再拼一份原字符
+#   - 最后 ''.join 拼回
+class Solution(object):
+    def pathEncryption(self, path):
+        """
+        :type path: str
+        :rtype: str
+        """
+        res = []
+        for char in path:
+            if char == ".":
+                res.append(" ")
+            else:
+                res.append(char)
+        
+        return ''.join(res)
+
+
+
+# === 第109题：动态口令（LCR 182，原剑指Offer58-II 左旋转字符串） ===
+# 【12-23 · +1天复习】写在这，不要改前面写过的题；参考解在 solutions/0092DynamicPassword.py
+# 题目：把 password 前 target 个字符搬到末尾（左旋转）
+# 示例：password="s3cur1tyC0d3", target=4 → "r1tyC0d3s3cu"；"lrloseumgh", target=6 → "umghlrlose"
+# 易错点：
+#   - 两段切片：password[target:]（后半段）在前 + password[:target]（前 target 个）在后
+#   - 顺序别反：把前 target 个搬到末尾，开头应该是原串第 target 个字符
+#   - "+" 对 str 是拼接（新建字符串，O(n)）
+class Solution(object):
+    def dynamicPassword(self, password, target):
+        """
+        :type password: str
+        :type target: int
+        :rtype: str
+        """
+        return password[target:] + password[:target]
+
+

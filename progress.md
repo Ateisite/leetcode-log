@@ -6,7 +6,7 @@
 
 | Total | Easy | Medium | Hard |
 |-------|------|--------|------|
-| 78    | 51   | 27     | 0    |
+| 79    | 52   | 27     | 0    |
 
 ---
 
@@ -97,6 +97,16 @@
 | 117 | Populating Next Right Pointers in Each Node II | Medium | Binary Tree, BFS | 5 min | ✅ |
 
 ---
+
+## 2026-12-23
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 232 | Implement Queue using Stacks | Easy | Stack, Queue, Design | — | ✅ |
+
+> 复习 2/2：LCR 122 路径加密（原剑指Offer05 替换空格）✅（+3天一次过）、LCR 182 动态口令（原剑指Offer58-II）✅（+1天，初稿 `[::-1]` 反转且两段顺序反 → 改 `password[target:] + password[:target]` 后过）
+> 栈和队列专题第一题（清空后自己重默写）：in_stack 只进、out_stack 只出；pop/peek 前 pour()——仅 out_stack 为空时把 in 逐个 pop 出来压进 out
+> 卡点：为什么 out 不空不能倒——out 里那一批已排好，再倒会让新元素压顶插队；只在空时倒 → 每个元素最多倒一次，均摊 O(1)
 
 ## 2026-12-22
 
