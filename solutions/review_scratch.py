@@ -2454,3 +2454,73 @@ class Solution(object):
         return password[target:] + password[:target]
 
 
+
+
+# === 第110题：用栈实现队列（#232） ===
+# 【12-24 · +1天复习】写在这，不要改前面写过的题；参考解在 solutions/0093ImplementQueueUsingStacks.py
+# 题目：用两个栈实现先入先出的队列，支持 push / pop / peek / empty
+# 示例：q.push(1); q.push(2); q.peek() → 1; q.pop() → 1; q.empty() → False
+# 易错点：
+#   - in_stack 只进、out_stack 只出
+#   - pop / peek 前先倒一手：只有 out_stack 为空时才把 in_stack 逐个搬到 out_stack
+#   - out_stack 不空时千万别倒，新元素压上去会插队
+#   - empty 要两个栈都空；peek 只看不取用 [-1]
+class MyQueue(object):
+
+    def __init__(self):
+        self.in_stack = []
+        self.out_stack = []
+
+    def push(self, x):
+        """
+        :type x: int
+        :rtype: None
+        """
+        self.in_stack.append(x)
+
+    def pop(self):
+        """
+        :rtype: int
+        """
+        self.pour()
+        return self.out_stack.pop()
+
+    def peek(self):
+        """
+        :rtype: int
+        """
+        self.pour()
+        return self.out_stack[-1]
+
+    def empty(self):
+        """
+        :rtype: bool
+        """
+        return not self.in_stack and not self.out_stack
+    def pour(self):
+        if not self.out_stack:
+            while self.in_stack:
+                self.out_stack.append(self.in_stack.pop())
+
+
+# === 第111题：链表相交（面试题 02.07） ===
+# 【12-24 · +3天复习】写在这，不要改前面写过的题；参考解在 solutions/0087IntersectionOfTwoLinkedLists.py
+# 题目：给你两个单链表的头节点 headA 和 headB，找出并返回两个单链表相交的起始节点；若不相交返回 None
+# 示例：A = [4,1,8,4,5], B = [5,6,1,8,4,5] → 相交于值为 8 的节点
+# 易错点：
+#   - 比较的是节点对象（a != b），不是 val
+#   - 互补双指针：a 走到头跳到 headB，b 走到头跳到 headA，两人总路程都是 lenA + lenB
+#   - 判空用 a is None / b is None
+#   - 不相交时循环结束 a、b 同为 None，直接 return a 即可
+class Solution(object):
+    def getIntersectionNode(self, headA, headB):
+        """
+        :type headA: ListNode
+        :type headB: ListNode
+        :rtype: ListNode
+        """
+        a, b = headA, headB
+        while a != b:
+            a = headB if a is None else a.next
+            b = headA if b is None else b.next
+        return a

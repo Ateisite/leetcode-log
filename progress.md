@@ -6,7 +6,7 @@
 
 | Total | Easy | Medium | Hard |
 |-------|------|--------|------|
-| 79    | 52   | 27     | 0    |
+| 80    | 53   | 27     | 0    |
 
 ---
 
@@ -95,6 +95,19 @@
 | # | Title | Difficulty | Topics | Time | Status |
 |---|-------|------------|--------|------|--------|
 | 117 | Populating Next Right Pointers in Each Node II | Medium | Binary Tree, BFS | 5 min | ✅ |
+
+---
+
+## 2026-12-24
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 225 | Implement Stack using Queues | Easy | Stack, Queue, Design | — | ✅ |
+
+> 复习 2/2：#232 用栈实现队列 ✅（+1天，`pour` 循环条件误写 `while self.out_stack` → 改 `while self.in_stack` 后过）、面试题 02.07 链表相交 ✅（+3天一次过）
+> 复习检查通过即算过，不重复上力扣提交
+> 栈和队列专题第二题（清空后自己重默写 AC）：单队列轮转——push 先入队，再把前面 size-1 个元素逐个 `pop(0)` 出队头、`append` 回队尾，新元素转到队头当栈顶
+> 卡点：一开始想不通「一个队列怎么够」——队列仍只从队头出，靠轮转把新元素送到队头（不是两头都出）
 
 ---
 
