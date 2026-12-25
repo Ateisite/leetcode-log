@@ -2524,3 +2524,62 @@ class Solution(object):
             a = headB if a is None else a.next
             b = headA if b is None else b.next
         return a
+
+
+# === 第112题：用队列实现栈（#225） ===
+# 【12-25 · +1天复习】写在这，不要改前面写过的题；参考解在 solutions/0094ImplementStackUsingQueues.py
+# 题目：只用一个队列实现后入先出的栈，支持 push / pop / top / empty（队列只能队尾进、队头出）
+# 示例：push(1); push(2); top() → 2; pop() → 2; empty() → False
+# 易错点：
+#   - 栈顶固定在队头：新元素入队尾后，把前面 size-1 个逐个出队头、再入队尾（轮转一圈）
+#   - 循环次数是 len(self.q) - 1，别多转
+#   - pop 用 pop(0) 取队头；top 用 q[0] 只看不出；empty 用 not q
+class MyStack(object):
+
+    def __init__(self):
+        self.q = []
+
+    def push(self, x):
+        """
+        :type x: int
+        :rtype: None
+        """
+        self.q.append(x)
+        for _ in range(len(self.q) - 1):
+            self.q.append(self.q.pop(0))
+
+    def pop(self):
+        """
+        :rtype: int
+        """
+        return self.q.pop(0)
+
+    def top(self):
+        """
+        :rtype: int
+        """
+        return self.q[0]
+
+    def empty(self):
+        """
+        :rtype: bool
+        """
+        return not self.q
+
+
+# === 第113题：动态口令（LCR 182，原剑指Offer58-II 左旋转字符串） ===
+# 【12-25 · +3天复习】写在这，不要改前面写过的题；参考解在 solutions/0092DynamicPassword.py
+# 题目：把 password 前 target 个字符搬到末尾（左旋转）
+# 示例：password="s3cur1tyC0d3", target=4 → "r1tyC0d3s3cu"；"lrloseumgh", target=6 → "umghlrlose"
+# 易错点：
+#   - 两段切片再拼接：后半段在前、前 target 个在后
+#   - 别加 [::-1]（反转会改变段内顺序）；切片边界可省略
+#   - "+" 对 str 是拼接，新建字符串 O(n)
+class Solution(object):
+    def dynamicPassword(self, password, target):
+        """
+        :type password: str
+        :type target: int
+        :rtype: str
+        """
+        return password[target:] + password[:target]

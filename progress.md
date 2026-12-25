@@ -6,7 +6,7 @@
 
 | Total | Easy | Medium | Hard |
 |-------|------|--------|------|
-| 80    | 53   | 27     | 0    |
+| 81    | 54   | 27     | 0    |
 
 ---
 
@@ -95,6 +95,19 @@
 | # | Title | Difficulty | Topics | Time | Status |
 |---|-------|------------|--------|------|--------|
 | 117 | Populating Next Right Pointers in Each Node II | Medium | Binary Tree, BFS | 5 min | ✅ |
+
+---
+
+## 2026-12-25
+
+| # | Title | Difficulty | Topics | Time | Status |
+|---|-------|------------|--------|------|--------|
+| 20 | Valid Parentheses | Easy | Stack, String | — | ✅ |
+
+> 复习 2/2：#225 用队列实现栈 ✅（+1天，`len(q)` 漏 `self.` → 改 `len(self.q)` 后过）、LCR 182 动态口令 ✅（+1天一次过）
+> 复习检查通过即算过，不重复上力扣提交
+> 栈和队列专题第三题：栈存左括号，配对字典 `pairs = {')': '(', ']': '[', '}': '{'}`；右括号先判栈空→False，再比 `pairs[char]` 与栈顶，相等 `stack.pop()`、不等 `return False`；左括号 `append`；结束栈必须为空
+> 卡点：四处订正——`'}'` 映射写成 `'['`、`stack.pop(0)` 删错端、`s.pop(0)` 对 str 不成立（改 `append(char)`）、漏「不配对 → return False」的 else
 
 ---
 
