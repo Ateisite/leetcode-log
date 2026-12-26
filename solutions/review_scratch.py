@@ -2583,3 +2583,67 @@ class Solution(object):
         :rtype: str
         """
         return password[target:] + password[:target]
+
+# ============================================================
+# === 第114题：用栈实现队列（#232）
+# ============================================================
+# 【12-26 复习 · +3天】写在这里，不要改前面已经写过的题
+# 参考解：solutions/0093ImplementQueueUsingStacks.py
+#
+# 题目：请你仅使用两个栈实现先入先出队列 MyQueue，支持：
+#   push(x) 将元素推到队尾 / pop() 从队头移除并返回 / peek() 返回队头 / empty() 是否为空
+# 示例：push(1); push(2); peek() → 1; pop() → 1; empty() → False
+# 易错点：
+#   1. 两个栈分工：in_stack 只进（append），out_stack 只出（pop / [-1]）
+#   2. pop / peek 前先 pour()：仅 out_stack 为空时，把 in_stack 逐个 pop 压进 out_stack
+#   3. pour 里 while 的条件是 self.in_stack（写成 out_stack 会 IndexError）
+#   4. out_stack 不空时不能倒（新元素会压到老元素上方插队）
+#   5. peek 用 out_stack[-1] 只看不取；empty 要两栈都空
+
+
+class MyQueue(object):
+
+    def __init__(self):
+        pass
+
+    def push(self, x):
+        pass
+
+    def pop(self):
+        pass
+
+    def peek(self):
+        pass
+
+    def empty(self):
+        pass
+
+    def pour(self):
+        pass
+
+
+# ============================================================
+# === 第115题：反转字符串 II（#541）
+# ============================================================
+# 【12-26 复习 · +7天】写在这里，不要改前面已经写过的题
+# 参考解：solutions/0089ReverseStringII.py
+#
+# 题目：给定字符串 s 和整数 k，从开头起每 2k 个字符一段，每段前 k 个字符反转；
+#       剩余不足 k 个则全部反转，剩余在 k~2k 之间则反转前 k 个，其余原样
+# 示例：s = "abcdefg", k = 2 → "bacdfeg"
+#       s = "abcd", k = 2 → "badc"
+# 易错点：
+#   1. 用 for i in range(0, len(s), 2 * k) 分段（步长写 2 * k，别写 2k）
+#   2. 前 k 个：s[i:i+k][::-1]；后 k 个：s[i+k:i+2*k] 原样；切片越界自动截断，不用 if
+#   3. 用列表收集 part.append(...) 再 ''.join(part)，不要 res += 字符串（会按字符 extend）
+#   4. 字符串不可变，不能直接改 s[i]
+
+
+class Solution(object):
+    def reverseStr(self, s, k):
+        """
+        :type s: str
+        :type k: int
+        :rtype: str
+        """
+        pass
