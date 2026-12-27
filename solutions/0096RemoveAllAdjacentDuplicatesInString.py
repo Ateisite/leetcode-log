@@ -28,6 +28,17 @@ https://leetcode.cn/problems/remove-all-adjacent-duplicates-in-string/
   2. 栈非空且栈顶 == ch → 栈顶出栈（这一对这一起消掉）；否则 ch 入栈
   3. `if stack and stack[-1] == ch:` 顺序不能反（先判非空，否则空栈取 stack[-1] 会 IndexError）
   4. 遍历结束把栈里剩的字符拼成字符串返回：`''.join(stack)`
+
+思路：
+  用栈（list）从左到右扫一遍 s，栈里存「目前还没被消掉的字符」：
+  - 每个字符 ch 先和栈顶比：`if stack and stack[-1] == ch:` → 两个相邻且相同，一起消掉 → `stack.pop()`
+  - 否则（栈空或栈顶不同）→ `stack.append(ch)` 入栈
+  - 扫完 `''.join(stack)` 拼回字符串
+  （和 #20 括号匹配同一套「栈顶比一比」骨架；#232/#225 则用栈/队列模拟另一种容器）
+
+Complexity:
+  Time: O(n)（每个字符最多入栈一次、出栈一次）
+  Space: O(n)（最坏没有相邻重复，栈里放 n 个）
 """
 
 
@@ -37,4 +48,10 @@ class Solution(object):
         :type s: str
         :rtype: str
         """
-        pass
+        stack = []
+        for ch in s:
+            if stack and stack[-1] == ch:
+                stack.pop()
+            else:
+                stack.append(ch)
+        return ''.join(stack)

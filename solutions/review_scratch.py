@@ -2647,3 +2647,63 @@ class Solution(object):
         :rtype: str
         """
         pass
+
+
+# ============================================================
+# === 第116题：用队列实现栈（#225）
+# ============================================================
+# 【12-27 复习 · +3天】写在这里，不要改前面已经写过的题
+# 参考解：solutions/0094ImplementStackUsingQueues.py
+#
+# 题目：请你仅使用一个队列实现后入先出（LIFO）的栈 MyStack，支持：
+#   push(x) 压入栈顶 / pop() 移除并返回栈顶 / top() 返回栈顶 / empty() 是否为空
+# 示例：push(1); push(2); top() → 2; pop() → 2; empty() → False
+# 易错点：
+#   1. 队列只能从队头出、队尾进（不是两头都能出）
+#   2. 单队列轮转：push 先 append 入队，再把新元素前面 size-1 个逐个搬到队尾 → 新元素转到队头
+#   3. 循环次数是 len(self.q) - 1（别忘 self.；len 是入队后的长度）
+#   4. pop 用 q.pop(0) 取队头；top 用 q[0] 只看不取；empty 是 not q
+#   5. 代价：push O(n)，pop/top/empty O(1)
+
+
+class MyStack(object):
+
+    def __init__(self):
+        pass
+
+    def push(self, x):
+        pass
+
+    def pop(self):
+        pass
+
+    def top(self):
+        pass
+
+    def empty(self):
+        pass
+
+
+# ============================================================
+# === 第117题：路径加密（LCR 122，原剑指Offer05 替换空格）
+# ============================================================
+# 【12-27 复习 · +7天】写在这里，不要改前面已经写过的题
+# 参考解：solutions/0090ReplaceSpaces.py
+#
+# 题目：一段路径 path 以 "." 作为分隔符，把 path 中每个 "." 替换成空格 " "，返回新字符串
+# 示例：path = "a.aef.qerf.bb" → "a aef qerf bb"
+# 方法名：pathEncryption(self, path)
+# 易错点：
+#   1. 字符串不可变，不能 path[i] = " "
+#   2. 判的是 "."，追加的是 " "（" " 是空格，别写反）
+#   3. 用 res 列表收集：命中 append(" ")，否则 else append(ch)（else 别漏）
+#   4. 最后 ''.join(res) 拼回字符串返回，别漏 return
+
+
+class Solution(object):
+    def pathEncryption(self, path):
+        """
+        :type path: str
+        :rtype: str
+        """
+        pass
