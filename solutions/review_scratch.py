@@ -2707,3 +2707,55 @@ class Solution(object):
         :rtype: str
         """
         pass
+
+
+# ============================================================
+# === 第118题：移除链表元素（#203）
+# ============================================================
+# 【12-28 复习 · +15天】写在这里，不要改前面已经写过的题
+# 参考解：solutions/0083RemoveLinkedListElements.py（ListNode 已在本文件顶部定义，直接用）
+#
+# 题目：给你链表头节点 head 和整数 val，删除链表中所有 val 节点，返回新的头节点
+# 示例：head = [1,2,6,3,4,5,6], val = 6 → [1,2,3,4,5]
+#       head = [], val = 1 → []
+#       head = [7,7,7,7], val = 7 → []
+# 易错点：
+#   1. 头节点也可能要被删 → 用虚拟头节点 dummy = ListNode(0); dummy.next = head
+#   2. 判的是 cur.next.val（不是 cur.val），循环 while cur.next
+#   3. 删的时候 cur 原地不动（新的 cur.next 可能还是 val）；只有没删才 cur = cur.next
+#   4. 结束 return dummy.next（不是 return head）
+
+
+class Solution(object):
+    def removeElements(self, head, val):
+        """
+        :type head: ListNode
+        :type val: int
+        :rtype: ListNode
+        """
+        pass
+
+
+# ============================================================
+# === 第119题：翻转字符串里的单词（#151）
+# ============================================================
+# 【12-28 复习 · +7天】写在这里，不要改前面已经写过的题
+# 参考解：solutions/0091ReverseWordsInAString.py
+#
+# 题目：给字符串 s，反转其中单词的顺序。输入首尾可能有空格、单词间可能有多个空格；
+#       返回单词间用单个空格连接、首尾无空格的字符串
+# 示例："the sky is blue" → "blue is sky the"
+#       "  hello world  " → "world hello"
+# 易错点：
+#   1. s.split() 不带参数才自动去首尾空格、合并连续空格；split(" ") 会留下空串 ""
+#   2. [::-1] 反转的是单词列表的顺序
+#   3. ' '.join(...) 用单个空格拼回（引号里是一个空格）
+
+
+class Solution(object):
+    def reverseWords(self, s):
+        """
+        :type s: str
+        :rtype: str
+        """
+        pass
