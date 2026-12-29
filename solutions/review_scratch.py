@@ -2759,3 +2759,70 @@ class Solution(object):
         :rtype: str
         """
         pass
+
+
+# ============================================================
+# === 第120题：设计链表（#707）
+# ============================================================
+# 【12-29 复习 · +15天】写在这里，不要改前面已经写过的题
+# 参考解：solutions/0084DesignLinkedList.py（ListNode 已在本文件顶部定义，直接用）
+#
+# 题目：设计链表类 MyLinkedList，支持：
+#   get(index) 取第 index 个节点的值（下标从 0 开始，无效返回 -1）
+#   addAtHead(val) 在头部加节点 / addAtTail(val) 在尾部加节点
+#   addAtIndex(index, val) 在下标 index 的节点前插入；index == 长度则加到末尾；index > 长度不插入
+#   deleteAtIndex(index) 下标有效则删除该节点
+# 示例：addAtHead(1) → [1]；addAtTail(3) → [1,3]；addAtIndex(1,2) → [1,2,3]；get(1) → 2；deleteAtIndex(1) → [1,3]
+# 易错点：
+#   1. 取第 index 个：从 dummy 走 index + 1 步；找前驱（插入/删除）：从 dummy 走 index 步
+#   2. dummy 占的是「下标 -1」，所以步数比下标多 1
+#   3. 越界在开头一次性拦：get/deleteAtIndex 用 index >= size 或 index < 0；addAtIndex 用 index > size
+#   4. 每个方法结束都要维护 size（插入 +1、删除 -1）
+#   5. addAtTail：while cur.next 停在最后一个节点（不是 while cur，那样会停在 None）
+#   6. 插入顺序：先接后断 new.next = cur.next; cur.next = new
+
+
+class MyLinkedList(object):
+
+    def __init__(self):
+        pass
+
+    def get(self, index):
+        pass
+
+    def addAtHead(self, val):
+        pass
+
+    def addAtTail(self, val):
+        pass
+
+    def addAtIndex(self, index, val):
+        pass
+
+    def deleteAtIndex(self, index):
+        pass
+
+
+# ============================================================
+# === 第121题：动态口令（LCR 182，原剑指Offer58-II 左旋转字符串）
+# ============================================================
+# 【12-29 复习 · +7天】写在这里，不要改前面已经写过的题
+# 参考解：solutions/0092DynamicPassword.py
+#
+# 题目：把 password 前 target 个字符搬到末尾（左旋转）
+# 示例：password = "s3cur1tyC0d3", target = 4 → "r1tyC0d3s3cu"；"lrloseumgh", target = 6 → "umghlrlose"
+# 方法名：dynamicPassword(self, password)
+# 易错点：
+#   1. 两段切片再拼接：后半段 password[target:] 在前、前 target 个 password[:target] 在后
+#   2. 别加 [::-1]（反转会改变段内顺序），左旋转只是整段搬家
+#   3. "+" 对 str 是拼接，新建字符串 O(n)
+
+
+class Solution(object):
+    def dynamicPassword(self, password, target):
+        """
+        :type password: str
+        :type target: int
+        :rtype: str
+        """
+        pass
