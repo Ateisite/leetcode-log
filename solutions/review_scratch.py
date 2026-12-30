@@ -2826,3 +2826,70 @@ class Solution(object):
         :rtype: str
         """
         pass
+
+
+# ============================================================
+# === 第122题：用栈实现队列（#232）
+# ============================================================
+# 【12-30 复习 · +7天】写在这里，不要改前面已经写过的题
+# 参考解：solutions/0093ImplementQueueUsingStacks.py
+#
+# 题目：请你仅使用两个栈实现先入先出队列 MyQueue，支持：
+#   push(x) 将元素推到队尾 / pop() 从队头移除并返回 / peek() 返回队头 / empty() 是否为空
+# 示例：push(1); push(2); peek() → 1; pop() → 1; empty() → False
+# 易错点：
+#   1. 两个栈分工：in_stack 只进（append），out_stack 只出（pop / [-1]）
+#   2. pop / peek 前先 pour()：仅 out_stack 为空时，把 in_stack 逐个 pop 压进 out_stack
+#   3. pour 里 while 的条件是 self.in_stack（写成 out_stack 会 IndexError）
+#   4. out_stack 不空时不能倒（新元素会压到老元素上方插队）；每元素最多倒一次 → 均摊 O(1)
+#   5. peek 用 out_stack[-1] 只看不取；empty 要两栈都空
+
+
+class MyQueue(object):
+
+    def __init__(self):
+        pass
+
+    def push(self, x):
+        pass
+
+    def pop(self):
+        pass
+
+    def peek(self):
+        pass
+
+    def empty(self):
+        pass
+
+    def pour(self):
+        pass
+
+
+# ============================================================
+# === 第123题：两两交换链表中的节点（#24）
+# ============================================================
+# 【12-30 复习 · +15天】写在这里，不要改前面已经写过的题
+# 参考解：solutions/0085SwapNodesInPairs.py（ListNode 已在本文件顶部定义，直接用）
+#
+# 题目：给你一个链表 head，两两交换其中相邻的节点，并返回交换后链表的头节点
+#       （必须实际换节点，不能只改节点里的值）
+# 示例：head = [1,2,3,4] → [2,1,4,3]
+#       head = [] → []
+#       head = [1] → [1]
+# 易错点：
+#   1. 头两个节点也要交换 → dummy 要 ListNode(0) 新建；写成 dummy = head 会成环
+#   2. 循环条件 while cur.next and cur.next.next（两层都要查，少一层会空指针）
+#   3. first / second 每轮在循环内取：first = cur.next; second = first.next
+#   4. 三句顺序：cur.next = second → first.next = second.next → second.next = first
+#      （first.next = second.next 必须在 second.next = first 之前，否则 second.next 已变）
+#   5. 换完这一对，cur = first（这一对的尾巴 = 下一对的前驱）；最后 return dummy.next
+
+
+class Solution(object):
+    def swapPairs(self, head):
+        """
+        :type head: ListNode
+        :rtype: ListNode
+        """
+        pass
